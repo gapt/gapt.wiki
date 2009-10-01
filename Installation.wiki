@@ -1,12 +1,37 @@
-#summary Installation instructions of the software
+#summary Instructions for Downloading, Installing and Testing the Source Code of GAP
 
-=Required Software=
+
+
+=Without any IDE=
+
+==Required Software==
   * Java JDK - minimum version: 1.6.0
   * Maven2 - minimum version: 2.2.1
+  * Subversion
 
-=Installation=
-go into the source folder and execute:
+==Procedure==
+
+# use Subversion to checkout the source code, as explained in the [http://code.google.com/p/gapt/source/checkout Source page].
+
+# in the source folder, execute:
 {{{
 mvn test
 }}}
-maven will download all the required software (including the scala compiler of the right version), compile the code and run the tests.
+maven will automatically download all the required software (including the scala compiler), compile the code and run the tests.
+
+
+=With the NetBeans IDE=
+
+==Required Software==
+  * Java JDK - minimum version: 1.6.0
+  * NetBeans
+
+==Procedure==
+
+# Make sure that the Maven and Subversion plugins are installed in NetBeans. If not, install them. This can be done in the menu "Tools > Plugins".
+
+# Go to "Team > Checkout..." and checkout the source code of GAP using the URL, username and password provided in the [http://code.google.com/p/gapt/source/checkout Source page].
+
+# After the checkout, NetBeans will ask which downloaded projects should be opened. Select all.
+
+# To execute the tests, rightclick on the recently opened GAP project and select "Test".
