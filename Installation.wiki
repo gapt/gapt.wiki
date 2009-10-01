@@ -1,6 +1,6 @@
 #summary Installation instructions of the software
 
-=Required oftware=
+=Required Software=
   * Java JDK - minimum version: 1.6.0
   * Maven2 - minimum version: 2.2.1
 
