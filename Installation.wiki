@@ -11,9 +11,8 @@
 
 ==Procedure==
 
-# use Subversion to checkout the source code, as explained in the [http://code.google.com/p/gapt/source/checkout Source page].
-
-# in the source folder, execute:
+ # use Subversion to checkout the source code, as explained in the [http://code.google.com/p/gapt/source/checkout Source page].
+ # in the source folder, execute:
 {{{
 mvn test
 }}}
@@ -28,10 +27,7 @@ maven will automatically download all the required software (including the scala
 
 ==Procedure==
 
-# Make sure that the Maven and Subversion plugins are installed in NetBeans. If not, install them. This can be done in the menu "Tools > Plugins".
-
-# Go to "Team > Checkout..." and checkout the source code of GAP using the URL, username and password provided in the [http://code.google.com/p/gapt/source/checkout Source page].
-
-# After the checkout, NetBeans will ask which downloaded projects should be opened. Select all.
-
-# To execute the tests, rightclick on the recently opened GAP project and select "Test".
+ # Make sure that the Maven and Subversion plugins are installed in NetBeans. If not, install them. This can be done in the menu "Tools > Plugins".
+ # Go to "Team > Checkout..." and checkout the source code of GAP using the URL, username and password provided in the [http://code.google.com/p/gapt/source/checkout Source page].
+ # After the checkout, NetBeans will ask which downloaded projects should be opened. Select all.
+ # To execute the tests, rightclick on the recently opened GAP project and select "Test".
