@@ -1,0 +1,12 @@
+#summary Installation instructions of the software
+
+=Required oftware=
+  * Java JDK - minimum version: 1.6.0
+  * Maven2 - minimum version: 2.2.1
+
+=Installation=
+go into the source folder and execute:
+{{{
+mvn test
+}}}
+maven will download all the required software (including the scala compiler of the right version), compile the code and run the tests.
