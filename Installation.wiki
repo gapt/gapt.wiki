@@ -16,7 +16,7 @@
 {{{
 mvn test
 }}}
-maven will automatically download all the required software (including the scala compiler), compile the code and run the tests.
+ # enjoy, while maven will automatically download all the required software (including the scala compiler), compile the code and run the tests.
 
 
 =With the NetBeans IDE=
