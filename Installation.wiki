@@ -19,11 +19,11 @@ mvn test
  # enjoy, while maven will automatically download all the required software (including the scala compiler), compile the code and run the tests.
 
 
-=With the NetBeans IDE=
+=With the !NetBeans IDE=
 
 ==Required Software==
   * Java JDK - minimum version: 1.6.0
-  * NetBeans
+  * [http://www.netbeans.org/index.html NetBeans]
 
 ==Procedure==
 
