@@ -31,3 +31,4 @@ mvn test
  # Go to "Team > Checkout..." and checkout the source code of GAP using the URL, username and password provided in the [http://code.google.com/p/gapt/source/checkout Source page].
  # After the checkout, !NetBeans will ask which downloaded projects should be opened. Select all.
  # To execute the tests, rightclick on the recently opened GAP project and select "Test".
+ # To add Scala support to netbeans, please follow the instructions at [http://wiki.netbeans.org/Scala#section-Scala-1.GetStartedWithNetBeans6.7 Scala plugin] steps 5-7.
