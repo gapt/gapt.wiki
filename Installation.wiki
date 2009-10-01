@@ -27,7 +27,7 @@ mvn test
 
 ==Procedure==
 
- # Make sure that the Maven and Subversion plugins are installed in NetBeans. If not, install them. This can be done in the menu "Tools > Plugins".
+ # Make sure that the Maven and Subversion plugins are installed in !NetBeans. If not, install them. This can be done in the menu "Tools > Plugins".
  # Go to "Team > Checkout..." and checkout the source code of GAP using the URL, username and password provided in the [http://code.google.com/p/gapt/source/checkout Source page].
- # After the checkout, NetBeans will ask which downloaded projects should be opened. Select all.
+ # After the checkout, !NetBeans will ask which downloaded projects should be opened. Select all.
  # To execute the tests, rightclick on the recently opened GAP project and select "Test".
