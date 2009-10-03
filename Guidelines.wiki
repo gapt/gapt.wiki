@@ -5,11 +5,18 @@
 == File names and directory structure ==
 
 Each scala ﬁle must be named in one of two possible ways:
-  # If the ﬁle contains many short deﬁnitions and classes then it will be named with a pseudo/concrete package name. I.e. for pseudo name: if the ﬁle deﬁnes all of the abstract language and resides in package language it will be called abstractLanguage.scala. The name must start with a small letter.
-  # If the ﬁle contain an algorithm or a big class then the class must be the only class in the ﬁle and the ﬁle must be named after this class. The name must start with a capital letter.
+  * Files that contain many class/traits will always contain a new package and will have the name of this package in lower case.
+  * Files that contain only one class/trait will be named after that class/trait and will be named starting with upper case.
+In any case the file will reside in a folder structure corresponding to the package.
+
+Examples:
+  * Classes making the abstract language package at.logic.syntax.language.abstract will all be contained in a file named abstract.scala residing in at/logic/syntax/language/abstract
+  * The file containing only the class Prover in package at.logic.provers.atp will be named Prover.scala and will reside in at/logic/provers/atp
 
 == SVN ==
-The SVN repository must contain only source files, maven pom.xml files and resources required by the code.
+The SVN repository must contain only source files, maven pom.xml files and resources required by the code. Before committing into the repository please always make sure to:
+  # svn-update your copy.
+  # clean, recompile and run all tests.
 
 == Code conventions ==
 
