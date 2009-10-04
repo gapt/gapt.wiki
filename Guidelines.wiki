@@ -20,9 +20,28 @@ The SVN repository must contain only source files, maven pom.xml files and resou
 
 == Code conventions ==
 
-=== Classes, Traits and Objects names ===
+=== Naming of Classes, Traits and Objects ===
   * They must start with capital letter and be meaningful.
-  * Abstract classes must end with A (i.e. TermA).
+  * Abstract classes must end with A (e.g. TermA).
+  * Test classes must end with Test (e.g. Prover9SequentsParserTest)
+
+
+
+=== Implicit Converters ===
+
+Implicit converters should be implemented according to the style below:
+
+{{{
+class MyClass(…) 
+ 
+object MyClassImplicitConverters {
+    implicit def toMyClass(s: AnotherClass):MyClass = …
+    implicit def toMyClass(s: YetAnotherClass):MyClass = …
+}
+}}}
+
+The object containing the converters should be located in the same file where {{{MyClass}}} is located.
+
 
 === Design considerations ===
 ====Abstract layers==== 
