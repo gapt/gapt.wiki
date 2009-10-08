@@ -1,4 +1,11 @@
 #summary Links to interesting articles.
 
+=Scala Links=
  * http://lamp.epfl.ch/~odersky/papers/ScalableComponent.pdf
  * http://lampwww.epfl.ch/~emir/written/MatchingObjectsWithPatterns-TR.pdf
+
+=Cut Elimination Links=
+
+=Theorem Proving Links=
+
+=Cut Elimination by Resolution Links=
