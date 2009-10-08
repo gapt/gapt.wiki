@@ -1,0 +1,4 @@
+#summary Links to interesting articles.
+
+ * http://lamp.epfl.ch/~odersky/papers/ScalableComponent.pdf
+ * http://lampwww.epfl.ch/~emir/written/MatchingObjectsWithPatterns-TR.pdf
