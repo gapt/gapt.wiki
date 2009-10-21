@@ -15,7 +15,7 @@ Examples:
 
 == Logging ==
 
-Please log as much information as possible. In order to log you must mix a class with the trait at.logic.Logger from the utils module. The logging options are as follows:
+Please log as much information as possible. In order to log you must mix a class with the trait at.logic.logging.Logger from the utils module. The logging options are as follows:
 {{{
   def debug(msg: => String)
   def info(msg: => String)
