@@ -13,6 +13,18 @@ Examples:
   * Classes making the abstract language package at.logic.syntax.language.abstract will all be contained in a file named abstract.scala residing in at/logic/syntax/language/abstract
   * The file containing only the class Prover in package at.logic.provers.atp will be named Prover.scala and will reside in at/logic/provers/atp
 
+== Logging ==
+
+Please log as much information as possible. In order to log you must mix a class with the trait at.logic.Logger from the utils module. The logging options are as follows:
+{{{
+  def debug(msg: => String)
+  def info(msg: => String)
+  def error(msg: => String)
+  def error(msg: => String, e:Throwable)
+  def warn(msg: => String)
+  def warn(msg: => String, e:Throwable)
+  def trace(msg: => String)
+}}}
 == SVN ==
 The SVN repository must contain only source files, maven pom.xml files and resources required by the code. Before committing into the repository please always make sure to:
   # svn-update your copy.
