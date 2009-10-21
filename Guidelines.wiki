@@ -5,13 +5,13 @@
 == File names and directory structure ==
 
 Each scala ﬁle must be named in one of two possible ways:
-  * Files that contain many class/traits will always contain a new package and will have the name of this package in lower case.
-  * Files that contain only one class/trait will be named after that class/trait and will be named starting with upper case.
-In any case the file will reside in a folder structure corresponding to the package.
+  * Files that contain many class/traits will always contain a new object containing all the small classes. The object name is the last name of the package.
+  * Files that contain only one class/trait will be named after that class/trait.
+In any case the file will reside in a folder structure corresponding to the package with the exception that at/logic will be omited.
 
 Examples:
-  * Classes making the abstract language package at.logic.syntax.language.abstract will all be contained in a file named abstract.scala residing in at/logic/syntax/language/abstract
-  * The file containing only the class Prover in package at.logic.provers.atp will be named Prover.scala and will reside in at/logic/provers/atp
+  * Classes making the Lambda Calculus package at.logic.language.TypedLambdaCalculus will all be contained in a file named language/TypedLambdaCalculus.scala which will contain an object TypedLambdaCalculus, containing all definitions and the package definition of the object will be at.logic.language
+  * The file containing only the class Prover in package at.logic.provers.atp will be named Prover.scala and will reside in provers/atp
 
 == Logging ==
 
