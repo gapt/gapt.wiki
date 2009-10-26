@@ -63,11 +63,12 @@ As Scala has a very expressive inheritence mechanism, the interaction between di
 === File documentation ===
 
 === Class documentation ===
-When documenting classes please write before any class,trait or object a brief summary enclosed in:
+When documenting classes please write before any class,trait or object a brief summary as shown below:
 {{{
-/**
+/*
+ * this is a summary...
  *
-**/
+ */
 }}}
 If the class is a case class, please include also the following annotation:
 {{{
