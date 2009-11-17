@@ -25,3 +25,8 @@ Committed revision 350.
 }}}
 
 Please notice that you must give the trunk, so this change should be with the correct relation to folder structure (if you do it within sources/syntax you must add sources syntax to the URL)
+
+=Maven=
+
+==POM Guide==
+In order to add resources and config directories (or anything else in maven) , please read the following short POM guide: [http://maven.apache.org/guides/introduction/introduction-to-the-pom.html POM Guide]
