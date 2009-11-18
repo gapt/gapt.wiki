@@ -48,13 +48,13 @@ where the symbols tells us if the name denotes a variables of constants.
 
 ===Technical Complexities===
 For the developer of general algorithms that should do not take into account the different languages (such as Beta Reduction on TLC) the following things should be considered.
-  * Implicit arguments must be passed anytime a method requires type parameters (this looks like a shortcoming of Scala whihc might be solved in the future). For example the following method computes a new fresh variable:
+  * An implicit argument must be passed anytime a method that requires type parameters is going to call a method that expects the implicit argument (this looks like a shortcoming of Scala which might be solved in the future). For example the following method computes a new fresh variable:
 {{{
 object freshVar {
         def apply[A <: Lambda](exptype: TA, disallowedVariables: List[Var[A]])(implicit factory: VarFactory[A]) :Var[A]
 }
 }}}
-As the apply method requires the type parameter A, the implicit argument must be added. Normally this is not required.
+
   * Due to the type erasure of type parameters in the Java Virtual Machine, Runtime information about the type parameters is deleted. As the implicit factories are based on inferring the correct type given the sub terms, this information should be supplied and this should be done via casting. For example:
 {{{
 private def substitute(exp: LambdaExpression[A])(implicit factory1: AbsFactory[A], factory2: AppFactory[A]):LambdaExpression[A] = exp match {
