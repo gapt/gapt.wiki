@@ -1,4 +1,5 @@
-#labels Tipsofusingsomefeaturesofthetools
+#summary Tips for using some features of the tools.
+
 =SVN=
 ==Rollbacking a change==
 In case you would like to rollback a change you have commited, then the following steps should be done (taken from the online SVN book (http://svnbook.red-bean.com/en/1.5/svn-book.html):
