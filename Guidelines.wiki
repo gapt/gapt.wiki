@@ -54,16 +54,40 @@ The SVN repository must contain only source files, maven pom.xml files and resou
 Implicit converters should be implemented according to the style below:
 
 {{{
-class MyClass(…) 
+package packageName(…) 
  
-object MyClassImplicitConverters {
+object ImplicitConverters {
     implicit def toMyClass(s: AnotherClass):MyClass = …
     implicit def toMyClass(s: YetAnotherClass):MyClass = …
 }
 }}}
 
-The object containing the converters should be located in the same file where {{{MyClass}}} is located.
+The object containing the converters should be located in the same file where {{{packageName}}} is located.
 
+=== Type Synonyms ===
+
+Type synonyms should be implemented similarly to implicit converters:
+{{{
+object TypeSynonyms {
+  type Synonym = otherType
+}
+}}}
+
+=== Definitioms ===
+
+When it is required to define global methods (mainly for shortcuts and usability) such as:
+{{{
+  def hol = HOLFactory
+}}}
+
+Then they should be included inside an object Definitions within the package i.e. 
+{{{
+object Definitions {
+  def hol = HOLFactory
+}
+}}}
+
+The object containing the converters should be located in the same file where {{{packageName}}} is located.
 
 === Design considerations ===
 ====Abstract layers==== 
