@@ -183,3 +183,6 @@ To create the jar run
 {{{
 mvn assembly:assembly
 }}}
+
+= Scripts = 
+Any script created (either .sh .scala etc.) should be placed in src/scripts
