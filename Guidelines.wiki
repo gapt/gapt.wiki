@@ -181,5 +181,5 @@ Then add the following lines to your module pom.xml file
 }}}
 To create the jar run
 {{{
-mvn package
+mvn assembly:assembly
 }}}
