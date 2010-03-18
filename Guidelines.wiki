@@ -123,3 +123,63 @@ As for classes, include before any public method a brief summary and the followi
 == Testing ==
 The code should be programmed in a Behaviour-Driven-Design (see http://behaviour-driven.org/), meaning that tests files in the form of specifications of the code are written before the concrete code itself (and along with interfaces of the code).
 The tests must reside in the test folder of the respective project, in the right directory structure as the class it tests. In order to encourage Behaviour Driven Development (BDD), the tests should be using the ’specs’ testing framework (see http://code.google.com/p/specs/). The tests should include also ScalaCheck tests encapsulated in specs and possibly use the other frameworks which are supported by specs (Mockito and JMock, JUnit, ScalaTest, etc.).
+
+= Maven =
+== Assembly ==
+The assembly is used in order to assemble several components of the program, such as in when we want to create a stand-alone jar.
+=== Stand-alone jar ===
+In order to create a stand-alone jar first create the following file in the requested module:
+{{{
+src/assemble/jar.xml
+}}}
+And place in it the following text. You can modify the exclude files as required
+{{{
+<assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0 http://maven.apache.org/xsd/assembly-1.1.0.xsd">
+  <id>jar-with-dependencies</id>
+  <formats>
+    <format>jar</format>
+  </formats>
+  <includeBaseDirectory>false</includeBaseDirectory>
+  <dependencySets>
+    <dependencySet>
+      <unpack>true</unpack>
+      <scope>runtime</scope>
+      <excludes>
+        <exclude>org.scala-lang:scala-library</exclude>
+        <exclude>junit:junit</exclude>
+        <exclude>org.scala-tools.testing:specs</exclude>
+        <exclude>org.mockito:mockito-all</exclude>
+        <exclude>org.scala-tools.testing:scalatest</exclude>
+        <exclude>org.scala-tools.testing:scalacheck_2.7.7</exclude>
+      </excludes>
+    </dependencySet>
+  </dependencySets>
+  <fileSets>
+    <fileSet>
+      <directory>${project.build.outputDirectory}</directory>
+    </fileSet>
+  </fileSets>
+</assembly>
+}}}
+Then add the following lines to your module pom.xml file
+{{{
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <version>2.2-beta-5</version>
+        <configuration>
+          <descriptors>
+            <descriptor>src/assemble/jar.xml</descriptor>
+          </descriptors>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+}}}
+To create the jar run
+{{{
+mavn package
+}}}
