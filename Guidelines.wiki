@@ -137,7 +137,7 @@ And place in it the following text. You can modify the exclude files as required
 <assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0 http://maven.apache.org/xsd/assembly-1.1.0.xsd">
-  <id>jar-with-dependencies</id>
+  <id>main</id>
   <formats>
     <format>jar</format>
   </formats>
@@ -147,8 +147,7 @@ And place in it the following text. You can modify the exclude files as required
       <unpack>true</unpack>
       <scope>runtime</scope>
       <excludes>
-        <exclude>org.scala-lang:scala-library</exclude>
-        <exclude>junit:junit</exclude>
+        <!--<exclude>org.scala-lang:scala-library</exclude>--> <!-- should be excluded only if intended to be executed within the scala interactive shell-->
         <exclude>org.scala-tools.testing:specs</exclude>
         <exclude>org.mockito:mockito-all</exclude>
         <exclude>org.scala-tools.testing:scalatest</exclude>
@@ -158,14 +157,15 @@ And place in it the following text. You can modify the exclude files as required
   </dependencySets>
   <fileSets>
     <fileSet>
-      <directory>${project.build.outputDirectory}</directory>
+      <directory>${project.outputDirectory}</directory>
     </fileSet>
   </fileSets>
+
 </assembly>
 }}}
 Then add the following lines to your module pom.xml file
 {{{
-  <build>
+ <build>
     <plugins>
       <plugin>
         <artifactId>maven-assembly-plugin</artifactId>
@@ -174,7 +174,21 @@ Then add the following lines to your module pom.xml file
           <descriptors>
             <descriptor>src/assemble/jar.xml</descriptor>
           </descriptors>
+          <archive>
+            <manifest>
+              <mainClass>at.logic.my.package.Main</mainClass>
+            </manifest>
+          </archive>
         </configuration>
+        <executions>
+          <execution>
+            <id>make-assembly</id> <!-- this is used for inheritance merges -->
+            <phase>package</phase> <!-- append to the packaging phase. -->
+            <goals>
+              <goal>single</goal> <!-- goals == mojos -->
+            </goals>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>
