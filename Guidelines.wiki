@@ -195,7 +195,7 @@ Then add the following lines to your module pom.xml file
 }}}
 To create the jar run
 {{{
-mvn assembly:assembly
+mvn package
 }}}
 
 = Scripts = 
