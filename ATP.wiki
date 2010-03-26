@@ -1,0 +1,36 @@
+#summary Guide to the interactive theorem prover ATP
+
+= Introduction =
+
+The ATP theorem prover supports automatic, semi-automatic and interactive modes
+
+
+= Installation =
+ATP can be either downloaded as an executable jar (contains the scala language files so a bit big) or it can be created using maven
+
+in order to create it using maven run
+{{{
+mvn package
+}}}
+and the jar atp-1.0-SNAPSHOT-main.jar can be found in provers/atp/target
+
+= Usage =
+
+== Automatic mode ==
+
+ATP is executed in a completely automatic mode in the test file of the prover (ProverTest.scala). See this file for more information
+
+== Interactive and Semi-automatic modes ==
+executing the jar
+{{{
+java -jar <the jar file>
+}}}
+starts ATP in interactive mode. help gives the available commands. Right now a very limited set of commands is available.
+ATP supports only first order logic for now (with integrated subsumption and paramodulation).
+The input clause set should be input in a format similar to Prover9. For example:
+{{{
+P(a). -P(x) | -P(x) | P(f(x)) | P(f(x)). -P(f(f(a))).
+}}}
+
+= Known Issues =
+This is a preliminary version of the prover that supports only the given set of commands. Error management is not very well supported
