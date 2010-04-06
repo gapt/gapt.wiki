@@ -38,6 +38,23 @@ Please log as much information as possible. In order to log you must mix a class
   def warn(msg: => String, e:Throwable)
   def trace(msg: => String)
 }}}
+
+=== Logging mechanisms ===
+We use slfj in order not to commit to any specific logging mechanism. slfj supports the following java logging mechanisms:
+
+* slf4j-nop-1.5.11.jar - Binding for NOP, silently discarding all logging.
+
+* slf4j-simple-1.5.11.jar - Binding for Simple implementation, which outputs all events to System.err. Only messages of level INFO and higher are printed. This binding may be useful in the context of small applications.
+
+* slf4j-log4j12-1.5.11.jar - Binding for log4j version 1.2, a widely used logging framework. You also need to place log4j.jar on your class path.
+
+* slf4j-jdk14-1.5.11.jar - Binding for java.util.logging, also referred to as JDK 1.4 logging (examples)
+
+* slf4j-jcl-1.5.11.jar - Binding for Jakarta Commons Logging. This binding will delegate all SLF4J logging to JCL.
+
+In order to use any logging other than log4j (which is the one configured right now) you need to modify the log4j jar name in the main pom.xml to any of the above.
+Note that the log4j.xml must be added into the classpath in order for the system to display the logging.
+
 == SVN ==
 The SVN repository must contain only source files, maven pom.xml files and resources required by the code. Before committing into the repository please always make sure to:
   # svn-update your copy.
