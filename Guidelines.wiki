@@ -177,7 +177,11 @@ Then add the following lines to your module pom.xml file
           <archive>
             <manifest>
               <mainClass>at.logic.my.package.Main</mainClass>
+              <addClasspath>true</addClasspath>
             </manifest>
+            <manifestEntries>
+              <Class-Path>./</Class-Path> <!-- to add the jar directory to the classpath -->
+            </manifestEntries>
           </archive>
         </configuration>
         <executions>
