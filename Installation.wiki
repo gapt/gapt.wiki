@@ -11,12 +11,16 @@
 
 ==Procedure==
 
- # use Subversion to checkout the source code, as explained in the [http://code.google.com/p/gapt/source/checkout Source page].
- # in the source folder, execute:
+ * use Subversion to checkout the source code, as explained in the [http://code.google.com/p/gapt/source/checkout Source page].
+ * in the source folder, execute:
 {{{
-mvn test
+mvn install
 }}}
- # enjoy, while maven will automatically download all the required software (including the scala compiler), compile the code and run the tests.
+ * if you want to skip the lengthy integration tests, you can define the symbol 'skipITs':
+{{{
+mvn install -DskipITs
+}}}
+ * enjoy, while maven will automatically download all the required software (including the scala compiler), compile the code and run the tests.
 
 
 =With the !NetBeans IDE=
