@@ -56,3 +56,16 @@ mvn install -DskipITs
  # unzip scala plugin for netbean
  # install scala plugin within netbeans (Downloaded section)
  # to check out the project, please follow the instructions for netbeans 6.7 above
+
+= IntelliJ Idea =
+
+since maven and subversion support are already packed with idea, you can just follow the instructions on http://confluence.jetbrains.net/display/SCA/Getting+Started+with+IntelliJ+IDEA+Scala+Plugin
+
+it consists mainly of:
+
+ # install the Scala SDK
+ # get Idea from http://www.jetbrains.com/idea/download/index.html
+ # for Linux, untar wherever you want, e.g. to /opt 
+ # start up Idea and choose "Manage Plugins" on the startup screen - alternatively choose File-Settings from the menubar and go to the "Plugins" pane
+ # from the "Available" tab, right-click Scala and choose "Download and Install"
+ # restart idea
