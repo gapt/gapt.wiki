@@ -25,14 +25,34 @@ mvn install -DskipITs
 
 =With the !NetBeans IDE=
 
-==Required Software==
+== Version up to 6.8==
+===Required Software===
   * Java JDK - minimum version: 1.6.0
   * [http://www.netbeans.org/index.html NetBeans]
 
-==Procedure==
+===Procedure===
 
  # Make sure that the Maven and Subversion plugins are installed in !NetBeans. If not, install them. This can be done in the menu "Tools > Plugins".
  # Go to "Team > Checkout..." and checkout the source code of GAP using the URL, username and password provided in the [http://code.google.com/p/gapt/source/checkout Source page].
  # After the checkout, !NetBeans will ask which downloaded projects should be opened. Select all.
  # To execute the tests, rightclick on the recently opened GAP project and select "Test".
  # To add Scala support to netbeans, please follow the instructions at [http://wiki.netbeans.org/Scala#section-Scala-1.GetStartedWithNetBeans6.7 Scala plugin] steps 5-7.
+
+== Versions 6.8/6.9==
+
+===Required Software===
+  * Java JDK - minimum version: 1.6.0
+  * [http://www.netbeans.org/index.html NetBeans]
+  * Scala 2.8 or later
+  * Scala plugin for netbean:
+    * V6.8 - http://sourceforge.net/projects/erlybird/files/nb-scala/6.8v1.1.0rc2b/nb-scala-6.8v1.1.0rc2b.zip/download
+    * V6.9 - http://sourceforge.net/projects/erlybird/files/nb-scala/6.9v1.1.0/nb-scala-6.9v1.1.0.zip/download
+
+===Procedure===
+
+ # make sure to delete or rename ~/.netbeans
+ # Set $SCALA_HOME environment variable to point to the installed Scala runtime path. Add $SCALA_HOME/bin to PATH environment variable.
+ # install maven plugin within netbeans
+ # unzip scala plugin for netbean
+ # install scala plugin within netbeans (Downloaded section)
+ # to check out the project, please follow the instructions for netbeans 6.7 above
