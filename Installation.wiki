@@ -81,3 +81,4 @@ sudo apt-get install libsvn-java
   # https://www.assembla.com/wiki/show/scala-ide/Requirements_and_Installation
  # restart eclipse
  # Checkout the project using file->new->svn...
+ # switch to Scala perspective (from the windows tab)
