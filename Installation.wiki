@@ -66,9 +66,14 @@ it consists mainly of:
  # install the Scala SDK
  # get Idea from http://www.jetbrains.com/idea/download/index.html
  # for Linux, untar wherever you want, e.g. to /opt 
+ # set the M2_HOME shell variable to point at the location of your maven installation (for Ubuntu and Fedora, the correct path is /usr/share/maven2 )
  # start up Idea and choose "Manage Plugins" on the startup screen - alternatively choose File-Settings from the menubar and go to the "Plugins" pane
- # from the "Available" tab, right-click Scala and choose "Download and Install"
+ # from the "Available" tab, right-click 'Scala' and choose "Download and Install"
+ # with the same procedure, install the 'Maven 2 Integration' plugin
  # restart idea
+
+the Maven 2 Integration plugin creates a new "Maven Projects" pane on the right hand side of the editor where you can choose a (sub)project and compile it by right-clicking on Lifecycle->Install->Run gap[install].
+
 
 = Eclipse =
  # First check which version of Eclipse is supported by the scala plugin https://www.assembla.com/wiki/show/scala-ide/Requirements_and_Installation
