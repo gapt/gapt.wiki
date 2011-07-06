@@ -1,0 +1,20 @@
+#summary Development FAQ for people extending the code
+#labels Phase-Implementation,FAQ,Documentation
+
+= First Order Logic =
+
+  * Where is it?
+
+    The central definitions are in fol.scala in the syntax/language/fol project. The classes follow the usual inductive definition where terms are constructed from variables, constants and functions and formulas are built from atoms and the operators for negation, conjunction, disjunction and existential and universal quantifiers. On the implementation level, FOL formulas and terms are subclasses of higher order formulas with restrictions on their respective type.
+
+  * How do I construct a term?
+
+     There are two ways to construct a term, one using a parser and one creating the objects by hand. Usually the first one is preferred, but if you extend the language package, you sometimes can not depend on the parser because it would create a dependency cycle in the project structure.
+
+    # using the parser:
+         (TODO)
+
+    # constructing formulas by hand:
+         (TODO)
+
+
