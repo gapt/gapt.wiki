@@ -76,14 +76,14 @@ the Maven 2 Integration plugin creates a new "Maven Projects" pane on the right 
 
 
 = Eclipse =
- # First check which version of Eclipse is supported by the scala plugin https://www.assembla.com/wiki/show/scala-ide/Requirements_and_Installation
+ # First check which version of Eclipse is supported by the scala plugin http://www.assembla.com/spaces/scala-ide/wiki/Getting_Started
  # Download the right version of eclipse
  # make sure Subversion client API (JavaHL) is installed on your machine. install on ubuntu/debian using 
 sudo apt-get install libsvn-java
  # install using the eclipse new software installation: Maven, subeclipse, scala and m2eclipse-scala:
   # http://m2eclipse.sonatype.org/installing-m2eclipse.html
   # http://subclipse.tigris.org/servlets/ProjectProcess?pageID=p4wYuA
-  # https://www.assembla.com/wiki/show/scala-ide/Requirements_and_Installation
+  # http://www.assembla.com/spaces/scala-ide/wiki/Getting_Started
   # http://www.assembla.com/wiki/show/scala-ide/With_M2Eclipse
  # restart eclipse
  # Checkout the project outside of eclipse into the eclipse workspace (i.e. from the command prompt)
