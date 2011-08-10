@@ -93,7 +93,7 @@ object TypeSynonyms {
 }
 }}}
 
-=== Definitioms ===
+=== Definitions ===
 
 When it is required to define global methods (mainly for shortcuts and usability) such as:
 {{{
