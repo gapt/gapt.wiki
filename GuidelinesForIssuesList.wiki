@@ -1,0 +1,11 @@
+= Introduction =
+
+In order to keep our issues list organized and useful, we should follow the suggestions below.
+
+
+= Good Practices for the Issues List =
+
+Add your content here.  Format your content with:
+  * Text in *bold* or _italic_
+  * Headings, paragraphs, and lists
+  * Automatic links to other wiki pages
