@@ -1,11 +1,13 @@
 = Introduction =
 
-In order to keep our issues list organized and useful, we should follow the suggestions below.
+The list of issues is used not only to keep track of bugs, but also of features that have to be implemented. It should allow us to estimate the amount of work necessary to achieve our goals, to distribute this work fairly and to evaluate our success in achieving our goals.
+ 
+In order to keep our list of issues organized and useful, we should follow the suggestions below.
 
 
-= Good Practices for the Issues List =
+= Guidelines =
 
-Add your content here.  Format your content with:
-  * Text in *bold* or _italic_
-  * Headings, paragraphs, and lists
-  * Automatic links to other wiki pages
+  * the current coordinator (Bruno) should be added as "cc:" in every issue.
+  * the owner of a "new" issue should be the person who found or proposed it.
+  * the owner of an "accepted" issue should be the person solving it.
+  * the status of an issue should be changed to "started" when its owner starts to work on it.
