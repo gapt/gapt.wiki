@@ -7,7 +7,19 @@ In order to keep our list of issues organized and useful, we should follow the s
 
 = Guidelines =
 
-  * the current coordinator (Bruno) should be added as "cc:" in every issue.
+== Ownership ==
+
   * the owner of a "new" issue should be the person who found or proposed it.
-  * the owner of an "accepted" issue should be the person solving it.
+  * the owner of an "accepted" issue should be the person who accepted to solve it.
+
+== Issue Type ==
+
+  * 
+
+== Notifications ==
+
+  * the current coordinator (Bruno) should be added as "cc:" in every issue.
+  
+
   * the status of an issue should be changed to "started" when its owner starts to work on it.
+  
