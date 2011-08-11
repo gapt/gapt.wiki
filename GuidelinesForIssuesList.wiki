@@ -37,7 +37,6 @@ In order to keep our list of issues organized and useful, we should follow the s
 
 == Notifications ==
 
-  * the current coordinator (Bruno) should be added as "cc:" in every issue, so that he can be notified of changes.
-  * for now, the current coordinator will be the verifier for every issue.
+  * for now, the current coordinator (Bruno) will be the verifier for every issue.
   * you are highly encouraged to let the coordinator know how you are planning to solve an issue, before you start solving it.
-  * if you get stuck on some issue for more than one day, contact the coordinator.  
+  * if you get stuck on some high-priority or critical issue for more than one day, contact the coordinator.  
