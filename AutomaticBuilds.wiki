@@ -10,13 +10,13 @@ The Ubunutu package set up a deamon on compile which is available over http://co
 
 = Configuration Options =
 
-Jenkins Configuration:
+== Jenkins Configuration ==
 
-* the installed openjdk can be used
-* the local maven installation is not accepted - download from apache works
-* needed to install a mta in order to send emails (and configure exim to deliver to certain nonlocal domains)
+  * the installed openjdk can be used
+  * the local maven installation is not accepted - download from apache works
+  * needed to install a mta in order to send emails (and configure exim to deliver to certain nonlocal domains)
 
-Project Configuration:
+== Project Configuration ==
 
-* svn download needs http://gapt.googlecode.com/svn/trunk/source as checkout path, because the pom file must be in the root directory
-* recepients of the notifivation email when a build goes wrong are entered manually (i.e. mails go to the people directly, not to the mailinglist)
+  * svn download needs http://gapt.googlecode.com/svn/trunk/source as checkout path, because the pom file must be in the root directory
+  * recepients of the notifivation email when a build goes wrong are entered manually (i.e. mails go to the people directly, not to the mailinglist)
