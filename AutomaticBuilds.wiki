@@ -17,6 +17,18 @@ The Ubunutu package set up a deamon on compile which is available over http://co
   * needed to install a mta in order to send emails (and configure exim to deliver to certain nonlocal domains)
 
 == Project Configuration ==
-
+  * choose free-style build
   * svn download needs http://gapt.googlecode.com/svn/trunk/source as checkout path, because the pom file must be in the root directory
-  * recepients of the notifivation email when a build goes wrong are entered manually (i.e. mails go to the people directly, not to the mailinglist)
+  * for the builds choose execute shell script[1] first, then build from maven 2.1
+  * recepients of the notification email when a build goes wrong are entered manually (i.e. mails go to the people directly, not to the mailinglist)
+ 
+
+[1] the shell script cleans up the maven repository from a previous gapt installation:
+
+{{{
+#!/bin/bash
+echo "cleaning $HOME/.m2/repository for user $USER! maven home is $M2_HOME!"
+rm -rf $HOME/.m2/repository/at
+}}}
+
+there is also an option to use a private repository, but then the libraries need to be downloaded again
