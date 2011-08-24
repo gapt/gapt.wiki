@@ -13,21 +13,12 @@ In order to keep our list of issues organized and useful, we should follow the s
   * the owner of an "accepted" issue should be the person who accepted to solve it.
   * the status of an issue should be changed to "started" when its owner starts to work on it.
   * once solved, the status of the issue should be changed to "fixed".
-  * the owner of a "fixed" issue should be the verifier (i.e. the person responsible for verifying the quality of the solution)
   * once verified, the status of the issue should be changed to "verified".
 
 
 == Issue Type ==
 
-  * the proposer of an issue should assign the correct type for it: "defect" is for bugs, "task" is for implementation of new features, "enhancement" is for improvement of existing features.
-  
-
-== Task and Sub-Tasks ==
-
-  * a complex "started" task should be divided into smaller sub-tasks.
-  * preferably, a sub-task should be small enough for it to be solvable in less than one week (since we must report every week to Alex, and we would like to show some progress even when complex tasks still need a  long time to be completed!).
-  * in order to keep tasks and sub-tasks organized, the names of subtasks should contain the name of their parent task as a prefix (e.g. if the implementation of unification is a sub-task of the task "theorem prover", then its name should be "theorem prover: unification").
-  * for the sake of conciseness, names of tasks should be nouns instead of imperative sentences (i.e. "unification" is a better name than "implement unification"). 
+  * the proposer of an issue should assign the correct type for it: "defect" is for bugs, "feature" is for implementation of new features, "enhancement" is for improvement of existing features.
 
 
 == Focus ==
