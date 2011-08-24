@@ -1,3 +1,5 @@
+#summary Instructions to keep our issues organized
+
 = Introduction =
 
 The list of issues is used not only to keep track of bugs, but also of features that have to be implemented. It should allow us to estimate the amount of work necessary to achieve our goals, to distribute this work fairly and to evaluate our success in achieving our goals.
