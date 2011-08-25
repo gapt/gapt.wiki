@@ -1,5 +1,5 @@
 #summary Programming conventions and guidelines.
-#labels Phase-DevGuide
+#labels Phase-Design
 
 == Naming Conventions for Files, Directories, Classes, Objects and Traits ==
 
