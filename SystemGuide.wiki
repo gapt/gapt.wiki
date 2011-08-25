@@ -1,5 +1,5 @@
 #summary How to use GAPT's implicit factories.
-#labels Phase-Design
+#labels Phase-Design,Deprecated
 
 The system was designed in order to support any language that can be described by typed lambda calculus. Several implementations are given such as:
   * Higher Order Logic
