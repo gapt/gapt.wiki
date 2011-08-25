@@ -1,5 +1,5 @@
 #summary Development FAQ for people extending the code
-#labels Phase-Implementation,FAQ,Documentation
+#labels Phase-Implementation
 
 = First Order Logic =
 
@@ -42,12 +42,10 @@ should make most of them available. Sometimes you want to check an expression fo
 
 Creating variables, constants and function applications requires a symbol to be passed. Variable symbols are defined in typed lambda calculus, but constant symbols are introduced in HOL.
 
-The code
+The following code constructs the term "x+1".
 
 {{{
  val x :FOLTerm = FOLVar(VariableStringSymbol("x"))
  val one : FOLTerm = FOLConst(ConstantStringSymbol("1"))
  val f : FOLTerm = Function(ConstantStringSymbol("+"), List(x, one))
 }}}
-
-now constructs the term "x+1".
