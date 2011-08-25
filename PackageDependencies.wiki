@@ -1,12 +1,9 @@
-#summary Describes how each project depends on the other ones.
+#summary Describes how each package depends on the other ones.
+#labels Phase-Design
 
-= Introduction =
+GAPT is devided into different packages which should be minimally dependent on each other. So only the dependent projects have to be compiled for a certain package to be used.
 
-The Project is devided into different packages which should be minimally dependent on each other. So only the dependent projects have to be compiled for a certain package to be used.
-
-= Details =
-
-TODO: complete the list
+The dependencies are shown below:
 
   * algorithms : independent
 
