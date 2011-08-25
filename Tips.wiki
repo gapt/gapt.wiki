@@ -1,4 +1,5 @@
-#summary Tips for using some features of the tools.
+#summary Tips for Subversion and Maven.
+#labels Phase-Implementation
 
 =SVN=
 ==Rollbacking a change==
