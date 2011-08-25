@@ -7,4 +7,4 @@
 
 =Parallel and Distributed Programming=
 
-* Parallel programming in Scala with akka: https://github.com/yannart/ParallelPolynomialIntegral 
+ * Parallel programming in Scala with akka: https://github.com/yannart/ParallelPolynomialIntegral 
