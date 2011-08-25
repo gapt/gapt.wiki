@@ -1,5 +1,5 @@
 #summary Tips for Subversion and Maven.
-#labels Phase-Implementation
+#labels Phase-Implementation,Deprecated
 
 =SVN=
 ==Rollbacking a change==
