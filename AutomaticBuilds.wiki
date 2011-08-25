@@ -1,16 +1,9 @@
-#summary This page documents what is needed to setup the automatic build system
-#labels Documentation
-= Introduction =
+#summary How to configure the automatic build system
+#labels Phase-QA
 
-Olivier suggested Jenkings (https://wiki.jenkins-ci.org/display/JENKINS/Meet+Jenkins), which is indeed easy to install because there is an ubuntu package for it.
+Olivier suggested Jenkings (https://wiki.jenkins-ci.org/display/JENKINS/Meet+Jenkins), which is indeed easy to install because there is an ubuntu package for it. The Ubuntu package set up a deamon on compile, which is available over http://compile:8080 if you are in the network of the institute. 
 
-= Details =
-
-The Ubunutu package set up a deamon on compile which is available over http://compile:8080 if you are in the network of the institute. 
-
-= Configuration Options =
-
-== Jenkins Configuration ==
+= Jenkins' Configuration Options =
 
   * the installed openjdk can be used
   * the local maven installation is not accepted - download from apache works
