@@ -1,9 +1,5 @@
 #summary Programming conventions and guidelines.
-
-= Guidelines =
-
-== Bug reporting ==
-If you find a bug, please write a good bug report which respects aspects like the separation of fact from speculation, and includes instructions on how to reproduce the bug. A good guideline for writing bug reports can be found here: https://developer.mozilla.org/en/Bug_writing_guidelines.
+#labels Phase-DevGuide
 
 == Naming Conventions for Files, Directories, Classes, Objects and Traits ==
 
