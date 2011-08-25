@@ -1,0 +1,15 @@
+#summary How to have more efficient parsing in Scala.
+#labels Phase-Design
+
+Efficiency is not a crucial concern for GAPT. Although Scala's basic parsing combinators are inherently slow, using them should not be an issue for GAPT. However, if it ever becomes problematic, they can be easily replaced with packrat parsing.
+
+According to Olivier, three things have to be done to replace a combinator parser by a packrat parser:
+ * replace "def" with "lazy val"
+ * extends xxxParsers with PackratParsers (i.e. make the parsers-class/object mix-in from PackratParsers)
+ * replace "Parser[T]" with "PackratParser[T]" 
+
+A very basic example of conversion (note: def to val was already done) can be found in: https://github.com/newca12/scala-atp/commit/f34e484eede4c4455e94b3ccd953eb4829c7d14c
+
+The only major drawback with packrat parsing is that it requires O(n) space for memoization. But this could be solved:
+ * Theory here : http://www.ialab.cs.tsukuba.ac.jp/~mizusima/publications/paste513-mizushima.pdf
+ * A Java implementation here : https://github.com/kmizu/yapp
