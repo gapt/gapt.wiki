@@ -1,5 +1,5 @@
-#summary Instructions for Downloading, Installing and Testing the Source Code of GAP
-
+#summary How to download, install and set up an IDE for GAPT
+#labels Phase-DevGuide
 
 
 =Without any IDE=
