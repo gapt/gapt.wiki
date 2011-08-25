@@ -1,4 +1,4 @@
-#summary Quick tips for Subversion.
+#summary Quick tips for Subversion (rollbacking changes and moving files).
 #labels Phase-DevGuide
 
 
