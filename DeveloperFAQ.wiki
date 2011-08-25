@@ -1,5 +1,5 @@
 #summary FAQ for developers
-#labels Phase-DevGuide
+#labels Phase-DevGuide,Deprecated
 
 = First Order Logic =
 
