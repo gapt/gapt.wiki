@@ -1,5 +1,5 @@
 #summary How to use Maven (POMs, generating documentation,creating jars).
-#labels Phase-DevGuide
+#labels Phase-DevGuide,ToDo
 
 ==POM Guide==
 In order to add resources and config directories (or anything else in maven) , please read the following short POM guide: [http://maven.apache.org/guides/introduction/introduction-to-the-pom.html POM Guide]
@@ -54,4 +54,81 @@ and add the following to the specific project pom:
       </plugin>
     </plugins>
   </build>
+}}}
+
+== Assembly ==
+The assembly is used in order to assemble several components of the program, such as in when we want to create a stand-alone jar.
+=== Stand-alone jar ===
+In order to create a stand-alone jar first create the following file in the requested module:
+{{{
+src/assemble/jar.xml
+}}}
+And place in it the following text. You can modify the exclude files as required
+{{{
+<assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0 http://maven.apache.org/xsd/assembly-1.1.0.xsd">
+  <id>main</id>
+  <formats>
+    <format>jar</format>
+  </formats>
+  <includeBaseDirectory>false</includeBaseDirectory>
+  <dependencySets>
+    <dependencySet>
+      <unpack>true</unpack>
+      <scope>runtime</scope>
+      <excludes>
+        <!--<exclude>org.scala-lang:scala-library</exclude>--> <!-- should be excluded only if intended to be executed within the scala interactive shell-->
+        <exclude>org.scala-tools.testing:specs</exclude>
+        <exclude>org.mockito:mockito-all</exclude>
+        <exclude>org.scala-tools.testing:scalatest</exclude>
+        <exclude>org.scala-tools.testing:scalacheck_2.7.7</exclude>
+      </excludes>
+    </dependencySet>
+  </dependencySets>
+  <fileSets>
+    <fileSet>
+      <directory>${project.outputDirectory}</directory>
+    </fileSet>
+  </fileSets>
+
+</assembly>
+}}}
+Then add the following lines to your module pom.xml file
+{{{
+ <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <version>2.2-beta-5</version>
+        <configuration>
+          <descriptors>
+            <descriptor>src/assemble/jar.xml</descriptor>
+          </descriptors>
+          <archive>
+            <manifest>
+              <mainClass>at.logic.my.package.Main</mainClass>
+              <addClasspath>true</addClasspath>
+            </manifest>
+            <manifestEntries>
+              <Class-Path>./</Class-Path> <!-- to add the jar directory to the classpath -->
+            </manifestEntries>
+          </archive>
+        </configuration>
+        <executions>
+          <execution>
+            <id>make-assembly</id> <!-- this is used for inheritance merges -->
+            <phase>package</phase> <!-- append to the packaging phase. -->
+            <goals>
+              <goal>single</goal> <!-- goals == mojos -->
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+}}}
+To create the jar run
+{{{
+mvn package
 }}}
