@@ -1,4 +1,4 @@
-#summary How to use Maven.
+#summary How to use Maven (POMs, generating documentation,creating executable jars).
 #labels Phase-DevGuide
 
 ==POM Guide==
@@ -22,7 +22,7 @@ shows the artifact dependencies on the execution of the target
 
 compiles only given subprojects. not that useful anymore because you have to give the dependency-projects, but works fine for e.g. utils.
 
-==Creating executable Jars==
+==Creating an executable JAr==
 In order to make a specific jar of a specific module executable. you need to add a main method in some object within the project: at.logic.mypackage.Myobject
 
 and add the following to the specific project pom:
