@@ -1,11 +1,10 @@
-#summary Links to interesting articles.
+#summary Links to resources that might be useful.
 
-=Scala Links=
+=Scala=
  * http://lamp.epfl.ch/~odersky/papers/ScalableComponent.pdf
  * http://lampwww.epfl.ch/~emir/written/MatchingObjectsWithPatterns-TR.pdf
 
-=Cut Elimination Links=
 
-=Theorem Proving Links=
+=Parallel and Distributed Programming=
 
-=Cut Elimination by Resolution Links=
+* Parallel programming in Scala with akka: https://github.com/yannart/ParallelPolynomialIntegral 
