@@ -1,0 +1,33 @@
+#summary Quick tips for Subversion.
+#labels Phase-DevGuide
+
+
+==Rollbacking a change==
+In case you would like to rollback a change you have commited, then the following steps should be done (taken from the online SVN book (http://svnbook.red-bean.com/en/1.5/svn-book.html):
+
+Assume yoy want to revert the change you have commited in version 303
+
+{{{
+$ svn merge -c -303 https://gapt.googlecode.com/svn/trunk/
+--- Reverse-merging r303 into 'integer.c':
+U    integer.c
+
+$ svn status
+ M     .
+M      integer.c
+
+$ svn diff
+…
+# verify that the change is removed
+…
+
+$ svn commit -m "Undoing change committed in r303."
+Sending        integer.c
+Transmitting file data .
+Committed revision 350.
+}}}
+
+Please notice that you must give the trunk, so this change should be with the correct relation to folder structure (if you do it within sources/syntax you must add sources syntax to the URL)
+
+==Moving files==
+It appears that the file moving support in subversion is still not very good. If you move files that somebody else has modified in their working copies, an update can create another copy of the moved file in the new location, without indicating conflicts etc. Hence moving files that are in use by other members of the project is discouraged.
