@@ -3,20 +3,4 @@
 
 GAPT is devided into different packages which should be minimally dependent on each other. So only the dependent projects have to be compiled for a certain package to be used.
 
-The dependencies are shown below:
-
-  * algorithms : independent
-
-  * gui : utils
-
-  * parsing
-
-  * provers
-
-  * syntax
-
-  * target
-
-  * transformations
-
-  * utils
+[https://docs.google.com/drawings/d/1i206IX0X94KPL8QwdXyPeMY8g84W_Yd6WYHe-1RoO6o/edit?hl=en_US Dependencies graph]
