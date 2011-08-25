@@ -1,5 +1,5 @@
 #summary You successfully downloaded the source code and created the project on your favorite IDE (or on the one that worked =), now what?
-#labels Phase-Implementation
+#labels Phase-Deploy
 
 = Introduction =
 
