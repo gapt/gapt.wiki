@@ -1,4 +1,4 @@
-#summary Describes how each package depends on the other ones.
+#summary Describes how each package depends on the others.
 #labels Phase-Design
 
 GAPT is devided into different packages which should be minimally dependent on each other. So only the dependent projects have to be compiled for a certain package to be used.
