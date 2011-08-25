@@ -1,22 +1,15 @@
-#summary Guide to the program.
-
-= Introduction =
-
-This guide covers the none trivial aspect of the system
-
-= Language =
+#summary How to use GAPT's implicit factories.
+#labels Phase-Implementation
 
 The system was designed in order to support any language that can be described by typed lambda calculus. Several implementations are given such as:
   * Higher Order Logic
   * First Order Logic
 
-== Implicit Factories ==
-
-===Introduction===
-
 In order to be able to control the programming language objects generated in each language a technical tool using implicit parameters is used. The tool combines these parameters in factory methods that generate the Typed Lambda Calculus terms. The result is that Typed Lambda Calculus (TLC) terms can only be generated using these factories. Other languages based on Typed Lambda Calculus, such as First Order Logic, are redefining the generated term in the factories to suit their needs. An example is the following. Suppose we want to add the trait Formula to the generated objects such that it will determine if the type of a term is boolean. We define implicit factories for First Order Logic that will do this distinction and the system will make sure that they will always be picked up.
 
+
 ===Technical Information===
+
 The creation of the basic elements of TLC is done using factories via the apply method. For example, the factory for TLC vars is:
 {{{
 class Var[+A <: Lambda](val name: SymbolA, val exptype: TA ) extends LambdaExpression[A]
@@ -46,7 +39,9 @@ implicit object HOLVarFactory extends VarFactory[HOL] {
 }}}
 where the symbols tells us if the name denotes a variables of constants.
 
+
 ===Technical Complexities===
+
 For the developer of general algorithms that should do not take into account the different languages (such as Beta Reduction on TLC) the following things should be considered.
   * An implicit argument must be passed anytime a method that requires type parameters is going to call a method that expects the implicit argument (this looks like a shortcoming of Scala which might be solved in the future). For example the following method computes a new fresh variable:
 {{{
