@@ -1,5 +1,5 @@
 #summary Comments on the Representation of Proof Trees in gapt
-#labels Documentation,Phase-Implementation
+#labels Deprecated,Phase-Implementation
 = Direction of Inference =
 
 Some inference systems create proofs which can be seen as directed trees. A quick [http://en.wikipedia.org/w/index.php?title=Tree_%28graph_theory%29&oldid=331076085 Wikipedia search] said, that there is differring usage of the term directed graph, sometimes directing edges to and sometimes directing them away from the root. We decided to choose the direction as it fits, so this page documents our choices:
