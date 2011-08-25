@@ -1,4 +1,4 @@
-#summary How to use Maven (POMs, generating documentation,creating executable jars).
+#summary How to use Maven (POMs, generating documentation,creating jars).
 #labels Phase-DevGuide
 
 ==POM Guide==
