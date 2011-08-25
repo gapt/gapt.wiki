@@ -1,5 +1,5 @@
-#summary Development FAQ for people extending the code
-#labels Phase-Implementation
+#summary FAQ for developers
+#labels Phase-DevGuide
 
 = First Order Logic =
 
