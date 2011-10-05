@@ -31,3 +31,6 @@ Please notice that you must give the trunk, so this change should be with the co
 
 ==Moving files==
 It appears that the file moving support in subversion is still not very good. If you move files that somebody else has modified in their working copies, an update can create another copy of the moved file in the new location, without indicating conflicts etc. Hence moving files that are in use by other members of the project is discouraged.
+
+==Reverting files==
+If you want to undo the changes to a file, you can use `svn revert file` for this. Also, if you mistakenly added a file to the repository and did not commit yet, then you can use svn revert to undo the adding.
