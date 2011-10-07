@@ -132,3 +132,37 @@ To create the jar run
 {{{
 mvn package
 }}}
+
+
+== Useful Flags for Maven Install == 
+
+To skip all integration tests, use:
+
+{{{
+    mvn install -DskipITs
+}}}
+
+To skip all tests (saving about 1min15s), use:
+
+{{{
+   mvn install -DskipTests 
+}}}
+
+
+To skip checks for updates (saving about 20s):
+{{{
+  mvn install -o
+}}}
+
+We can also save a few more seconds by switching on maven's "quiet" flag (and then maven will only print something in the screen if there is a compilation error):
+{{{
+  mvn install -q
+}}}
+
+Of course, all these flags can be combined:
+{{{
+  mvn install -DskipTests -o -q
+}}}
+
+These flags are helpful for debugging, when we usually need to recompile projects often.
+Nevertheless, we should always remember to execute all tests before committing!!!
