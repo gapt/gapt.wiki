@@ -3,7 +3,7 @@
 
 == Maven and Gapt  ==
 
-Gapt is devided into more than 50 subprojects to speed up compilation. In order to depend on a group of subprojects, the dependencies directories contains pom files for the algorithms, parsing and syntax project groups. 
+Gapt is devided into more than 50 subprojects to speed up compilation. In order to depend on a group of subprojects, the dependencies directories contain pom files for the algorithms, parsing and syntax project groups. 
 
 Since maven treats each subproject as its own library, it first checks the online and local repositories for the dependencies which include the other subprojects. For this reason, the poms for the group dependencies also need to be present in the repositories. Therefore a simple `mvn compile` or `mvn test` will not suffice for complete compilation, you really need to use `mvn install` (which includes the compile and test phase).
 
