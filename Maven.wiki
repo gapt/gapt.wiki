@@ -1,5 +1,5 @@
 #summary How to use Maven (POMs, generating documentation,creating jars).
-#labels Phase-DevGuide,ToDo
+#labels Phase-DevGuide
 
 == Maven and Gapt  ==
 
