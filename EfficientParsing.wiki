@@ -8,7 +8,7 @@ According to Olivier, three things have to be done to replace a combinator parse
  * extends xxxParsers with PackratParsers (i.e. make the parsers-class/object mix-in from PackratParsers)
  * replace "Parser[T]" with "PackratParser[T]" 
 
-A very basic example of conversion (note: def to val was already done) can be found in: https://github.com/newca12/scala-atp/commit/f34e484eede4c4455e94b3ccd953eb4829c7d14c
+A complete example of conversion can be found here : https://github.com/newca12/MELIA/compare/master...packrat
 
 The only major drawback with packrat parsing is that it requires O(n) space for memoization. But this could be solved:
  * Theory here : http://www.ialab.cs.tsukuba.ac.jp/~mizusima/publications/paste513-mizushima.pdf
