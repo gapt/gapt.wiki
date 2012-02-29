@@ -8,3 +8,11 @@
 =Parallel and Distributed Programming=
 
  * Parallel programming in Scala with akka: https://github.com/yannart/ParallelPolynomialIntegral 
+
+= XML Library =
+
+ * http://www.codecommit.com/blog/scala/working-with-scalas-xml-support
+
+= Parser Combinators =
+
+ * http://www.codecommit.com/blog/scala/the-magic-behind-parser-combinators
