@@ -1,0 +1,13 @@
+#summary Additional material for the PxTP 2012 Worksop paper: Full replay of the Tape proof and instructions on how to create the replayed proof in GAPT.
+
+= The full Tape proof replay =
+
+[http://www.logic.at/people/riener/pxtp2012/resproof_full.jpg]
+
+= Replay of the last inference (same as in paper) =
+
+[http://www.logic.at/people/riener/pxtp2012/resproof_small.jpg]
+
+= Instructions =
+
+(still missing)
