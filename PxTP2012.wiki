@@ -1,4 +1,5 @@
 #summary Additional material for the PxTP 2012 Worksop paper: Full replay of the Tape proof and instructions on how to create the replayed proof in GAPT.
+#labels Featured
 
 = The full Tape proof replay =
 
