@@ -1,4 +1,4 @@
-#labels Phase-News,Featured
+#labels Phase-News
   * 24/11/2009 - Milestone 1 was reached:
     # Language support for Typed Lambda Calculus, Higher and First order logics.
     # Language Algorithms - Beta reduction, substitution and replacement.
