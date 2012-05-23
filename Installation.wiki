@@ -8,8 +8,20 @@
   * Java JDK - minimum version: 1.6.0
   * Maven2 - minimum version: 2.2.1
   * Subversion
+  * Prover 9
 
 ==Procedure==
+
+ * check that Prover9 is installed and the programs prover9, prooftrans and tptp_to_ladr are accessible in your execution path
+
+in a bash shell you can use the following command to check if Prover9 is correctly installed:
+
+{{{
+if which prover9 prooftrans tptp_to_ladr; 
+ then echo "Prover 9 binaries found" ; 
+ else echo "Prover 9 binaries not found"; 
+fi
+}}}
 
  * use Subversion to checkout the source code, as explained in the [http://code.google.com/p/gapt/source/checkout Source page].
  * in the source folder, execute:
