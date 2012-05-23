@@ -2,12 +2,19 @@
 
 = The full Tape proof replay =
 
-[http://www.logic.at/people/riener/pxtp2012/resproof_full.jpg]
+<a href="http://www.logic.at/people/riener/pxtp2012/resproof_full.pdf">
+<img src="http://www.logic.at/people/riener/pxtp2012/resproof_full.jpg"/>
+</a>
+
+please click on the image to download the pdf.
 
 = Replay of the last inference (same as in paper) =
 
-[http://www.logic.at/people/riener/pxtp2012/resproof_small.jpg]
+<a href="http://www.logic.at/people/riener/pxtp2012/resproof_small.pdf">
+<img src="http://www.logic.at/people/riener/pxtp2012/resproof_small.jpg"/>
+</a>
 
+please click on the image to download the pdf.
 = Instructions =
 
 (still missing)
