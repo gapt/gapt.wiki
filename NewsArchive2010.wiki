@@ -1,4 +1,4 @@
-#labels Phase-News,Featured
+#labels Phase-News
   * 31/5/2010 - Alpha version of CERes added
     # runs within the Scala Interactive Shell
     # Supports the extraction of the characteristic clauses set
