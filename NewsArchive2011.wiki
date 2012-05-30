@@ -1,0 +1,1 @@
+  * 12/5/2011 - Huet's higher order unification algorithm was implemented and added to the interactive shell.
