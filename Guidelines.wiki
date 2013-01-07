@@ -143,7 +143,3 @@ The tests must reside in the test folder of the respective project, in the right
 = Maven =
 
 See the [Maven] wiki page.
-
-
-= Scripts = 
-Any script created (either .sh .scala etc.) should be placed in src/scripts
