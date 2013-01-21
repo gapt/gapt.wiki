@@ -35,6 +35,12 @@ mvn install -DskipITs
  * enjoy, while maven will automatically download all the required software (including the scala compiler), compile the code and run the tests.
 
 
+
+= MacOS X Specifics =
+
+(description of how to get Unicode configuration for MacOsX)
+
+
 = !NetBeans IDE=
 
 
