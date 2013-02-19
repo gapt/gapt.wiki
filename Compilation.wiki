@@ -1,0 +1,72 @@
+#summary How to Install from Source
+#labels Phase-DevGuide,Phase-Deployment
+
+==Required Software==
+  * Java JDK - minimum version: 1.6
+  * Maven2 - minimum version: 3.0.4
+  * Zinc (optional) - minimum version 0.2.2
+  * Subversion
+  * Prover 9
+
+
+=Without any IDE=
+
+ * check that Prover9 is installed and the programs prover9, prooftrans and tptp_to_ladr are accessible in your execution path. (for details see the [Installation] page)
+
+ * use Subversion to checkout the source code, as explained in the [http://code.google.com/p/gapt/source/checkout Source page].
+
+ * Setup Zinc (optional):
+ [https://github.com/typesafehub/zinc Zinc] is a compile server which will speed up the compilation process. Since the link on the front page is a bit outdated, you can download it from the official [http://repo.typesafe.com/typesafe/zinc/com/typesafe/zinc/dist repository].
+
+Then start the server by calling:
+
+{{{
+zinc -start
+}}}
+
+ * in the source folder, execute:
+{{{
+mvn install
+}}}
+ * if you want to skip the lengthy integration tests, you can define the symbol 'skipITs':
+{{{
+mvn install -DskipITs
+}}}
+ * enjoy, while maven will automatically download all the required software (including the scala compiler), compile the code and run the tests.
+
+
+
+= IntelliJ Idea =
+
+since maven and subversion support are already packed with idea, you can just follow the instructions on http://confluence.jetbrains.net/display/SCA/Getting+Started+with+IntelliJ+IDEA+Scala+Plugin
+
+it consists mainly of:
+
+ # install the Scala SDK
+ # get Idea from http://www.jetbrains.com/idea/download/index.html
+ # for Linux, untar wherever you want, e.g. to /opt 
+ # set the M2_HOME shell variable to point at the location of your maven installation (for Ubuntu and Fedora, the correct path is /usr/share/maven2 )
+ # start up Idea and choose "Manage Plugins" on the startup screen - alternatively choose File-Settings from the menubar and go to the "Plugins" pane
+ # from the "Available" tab, right-click 'Scala' and choose "Download and Install"
+ # with the same procedure, install the 'Maven 2 Integration' plugin
+ # restart idea
+
+the Maven 2 Integration plugin creates a new "Maven Projects" pane on the right hand side of the editor where you can choose a (sub)project and compile it by right-clicking on Lifecycle->Install->Run gap[install].
+
+
+= Eclipse =
+*this is outdated*
+
+ # First check which version of Eclipse is supported by the scala plugin http://www.assembla.com/spaces/scala-ide/wiki/Getting_Started
+ # Download the right version of eclipse
+ # make sure Subversion client API (JavaHL) is installed on your machine. install on ubuntu/debian using 
+sudo apt-get install libsvn-java
+ # install using the eclipse new software installation: Maven, subeclipse, scala and m2eclipse-scala:
+  # http://m2eclipse.sonatype.org/installing-m2eclipse.html
+  # http://subclipse.tigris.org/servlets/ProjectProcess?pageID=p4wYuA
+  # http://www.assembla.com/spaces/scala-ide/wiki/Getting_Started
+  # http://www.assembla.com/wiki/show/scala-ide/With_M2Eclipse
+ # restart eclipse
+ # Checkout the project outside of eclipse into the eclipse workspace (i.e. from the command prompt)
+ # import the project into eclipse using import existing maven project
+ # switch to Scala perspective (from the windows tab)
