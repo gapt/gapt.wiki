@@ -24,7 +24,7 @@ The following guidelines should be followed:
 
 == Logging ==
 
-Please log as much information as possible. In order to log you must mix a class with the trait at.logic.logging.Logger from the utils module. The logging options are as follows:
+Please do not use println for debugging and warning messages, instead use the logging mechanisms as described below. In order to log you must mix a class with the trait at.logic.logging.Logger from the utils module. The logging options are as follows:
 {{{
   def debug(msg: => String)
   def info(msg: => String)
@@ -49,7 +49,10 @@ We use slfj in order not to commit to any specific logging mechanism. slfj suppo
 * slf4j-jcl-1.5.11.jar - Binding for Jakarta Commons Logging. This binding will delegate all SLF4J logging to JCL.
 
 In order to use any logging other than log4j (which is the one configured right now) you need to modify the log4j jar name in the main pom.xml to any of the above.
-Note that the log4j.xml must be added into the classpath in order for the system to display the logging.
+
+Note that the log4j.xml must be added into the classpath in order for the system to display the logging. You can find documentation on this xml format in the
+[http://wiki.apache.org/logging-log4j/Log4jXmlFormat Log4j XML Configuration Primer]. For getting started, just put the simple example log4j.xml-file you find there into the directory of cli.sh. This file should not enter the subversion repository because it is changed according to a developer's or user's current needs.
+
 
 == SVN ==
 The SVN repository must contain only source files, maven pom.xml files and resources required by the code. Before committing into the repository please always make sure to:
