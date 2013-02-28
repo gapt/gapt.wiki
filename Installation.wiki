@@ -21,7 +21,14 @@ fi
 
 = MacOS X Specifics =
 
-(description of how to get Unicode configuration for MacOsX)
+The built-in terminal application of MacOS X needs the following environment variable set
+
+{{{ 
+export JAVA_TOOL_OPTIONS='-Dfile.encoding=UTF-8'
+}}}
+
+in order to compile gapt. It might also be neccessary for loading some file formats.
+
 
 = Download =
 
@@ -42,4 +49,3 @@ java -Xss2m -Xmx2g -jar gapt-cli-1.4.jar
   {{{
 java -Xss2m -Xmx2g -jar prooftool-1.4.jar
 }}}
-
