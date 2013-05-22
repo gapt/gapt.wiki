@@ -4,6 +4,7 @@
 = Required Software =
   * Java JDK - minimum version: 1.6
   * Prover 9
+  * MiniSat
 
 = Prover9 =
  * check that Prover9 is installed and the programs prover9, prooftrans and tptp_to_ladr are accessible in your execution path
@@ -17,7 +18,20 @@ if which prover9 prooftrans tptp_to_ladr;
 fi
 }}}
 
- * *Remark*: In Ubuntu Linux you need to install the prover9 and ladr4-apps packages.
+ * *Remark*: In Ubuntu Linux you need to install the prover9 and ladr4-apps packages. (It is recommended to install prover9 from source since the Ubuntu version is not the most recent one).
+
+= MiniSAT =
+
+* check that MiniSat is installed and that the minisat binary is accessible in your execution path
+
+in a bash shell you can use the following command to check if Prover9 is correctly installed:
+
+{{{
+if which minisat; 
+ then echo "MiniSAT binaries found" ; 
+ else echo "MiniSAT binaries not found"; 
+fi
+}}}
 
 = MacOS X Specifics =
 
