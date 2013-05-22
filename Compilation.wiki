@@ -7,6 +7,7 @@
   * Zinc (optional) - minimum version 0.2.2
   * Subversion
   * Prover 9
+  * MiniSat
 
 
 =Without any IDE=
