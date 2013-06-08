@@ -24,7 +24,7 @@ The following guidelines should be followed:
 
 == Logging ==
 
-Please do not use println for debugging and warning messages, instead use the logging mechanisms as described below. In order to log you must mix a class with the trait at.logic.logging.Logger from the utils module. The logging options are as follows:
+Please do not use println for debugging and warning messages, instead use the logging mechanisms as described below. In order to log you must mix a class with the trait at.logic.utils.logging.Logger. The logging options are as follows:
 {{{
   def debug(msg: => String)
   def info(msg: => String)
