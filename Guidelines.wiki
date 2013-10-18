@@ -36,22 +36,49 @@ Please do not use println for debugging and warning messages, instead use the lo
 }}}
 
 === Logging mechanisms ===
-We use slfj in order not to commit to any specific logging mechanism. slfj supports the following java logging mechanisms:
+We use slfj in order not to commit to any specific logging mechanism. The current default is to use log4j. 
 
-* slf4j-nop-1.5.11.jar - Binding for NOP, silently discarding all logging.
+To enable logging output using log4j, a log4j.xml configuration file must be added into the classpath. For example, to use logging with the cli.sh script, put a log4j.xml file in the same directory from which you run cli.sh. To use logging when running tests (i.e. using "mvn test"), the log4j.xml file must be put in the test/resources directory of the test to be logged.
 
-* slf4j-simple-1.5.11.jar - Binding for Simple implementation, which outputs all events to System.err. Only messages of level INFO and higher are printed. This binding may be useful in the context of small applications.
+The following example log4j.xml file (a) logs all output (i.e. "trace" level and above, from all loggers) to the standard output ("console" appender), and (b) logs all output from the "at.logic.transformations.skolemization.skolemize" object (note the "$" at the end of the name!) to the file "/tmp/log-skolemize.txt" (i.e. using the "skolemFile" appender).
 
-* slf4j-log4j12-1.5.11.jar - Binding for log4j version 1.2, a widely used logging framework. You also need to place log4j.jar on your class path.
+{{{
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
 
-* slf4j-jdk14-1.5.11.jar - Binding for java.util.logging, also referred to as JDK 1.4 logging (examples)
+<log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/">
+  <appender name="console" class="org.apache.log4j.ConsoleAppender">
+    <param name="Target" value="System.out"/>
+    <layout class="org.apache.log4j.PatternLayout">
+      <param name="ConversionPattern" value="%-5p %c{1} - %m%n"/>
+    </layout>
+  </appender>
 
-* slf4j-jcl-1.5.11.jar - Binding for Jakarta Commons Logging. This binding will delegate all SLF4J logging to JCL.
+  <appender name="skolemFile" class="org.apache.log4j.FileAppender">
+    <param name="File" value="/tmp/log-skolemize.txt"/>
 
-In order to use any logging other than log4j (which is the one configured right now) you need to modify the log4j jar name in the main pom.xml to any of the above.
+    <layout class="org.apache.log4j.PatternLayout">
+      <param name="ConversionPattern" value="%-5p %c{1} - %m%n"/>
+    </layout>
+  </appender>
 
-Note that the log4j.xml must be added into the classpath in order for the system to display the logging. You can find documentation on this xml format in the
-[http://wiki.apache.org/logging-log4j/Log4jXmlFormat Log4j XML Configuration Primer]. For getting started, just put the simple example log4j.xml-file you find there into the directory of cli.sh. This file should not enter the subversion repository because it is changed according to a developer's or user's current needs.
+  <root>
+    <priority value ="trace" />
+    <appender-ref ref="console" />
+  </root>
+  
+  <logger name="at.logic.transformations.skolemization.skolemize$">
+    <level value="trace" />
+    <appender-ref ref="skolemFile"/>
+  </logger>
+
+</log4j:configuration>
+}}}
+
+You can find documentation on this xml format in the
+[http://wiki.apache.org/logging-log4j/Log4jXmlFormat Log4j XML Configuration Primer]. 
+
+Please do not add your personal log4j.xml file to subversion, since this file should be changed according to a developer's or user's current needs.
 
 
 == SVN ==
