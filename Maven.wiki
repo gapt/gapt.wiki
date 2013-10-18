@@ -50,6 +50,9 @@ compiles the given project list and all of its dependencies
 
 enables offline mode and only uses the local repository (for linux: ~/.m2/repository)
 
+{{{mvn -DfailIfNoTests=false -Dtest=<name> test}}}
+
+runs only the test specified by the give name of a class.
 
 ==Creating an executable jar==
 In order to make a specific jar of a specific module executable. you need to add a main method in some object within the project: at.logic.mypackage.Myobject
