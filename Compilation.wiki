@@ -33,6 +33,13 @@ mvn install
 {{{
 mvn install -DskipITs
 }}}
+ * if you have a significant number of cpu cores:
+{{{
+mvn install -T8
+# or
+mvn install -T1.5C # 1.5 threads per core
+}}}
+
  * enjoy, while maven will automatically download all the required software (including the scala compiler), compile the code and run the tests.
 
 
