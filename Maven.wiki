@@ -13,7 +13,7 @@ The call of `mvn clean` will remove all compilation products (by deleting the co
 
   * after checking out a fresh copy of the source tree, use `mvn install`. afterwards you will have all the projects installed in the local repository and you know the project compiles properly without modifications.
   * after updating from subversion: remove the ~/.m2/repository/at directory and call `mvn install`. this usually suffices, since every subproject which was changed will be recompiled against the updated libraries.
-  * when changing a single project: `mvn -pl dir/project install`will considerably shorten your compile time.
+  * when changing a single project: `mvn -pl dir/project install` will considerably shorten your compile time.
   * before committing: call `rm -rf ~/.m2/repository/at && mvn clean && mvn install` and check, if everything compiles again (this is especially important when you changed the public interface of a class which has dependent projects)
 
 == Pitfalls using Maven ==
