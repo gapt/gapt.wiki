@@ -59,7 +59,7 @@ it consists mainly of:
  # with the same procedure, install the 'Maven 2 Integration' plugin
  # restart idea
 
-the Maven 2 Integration plugin creates a new "Maven Projects" pane on the right hand side of the editor where you can choose a (sub)project and compile it by right-clicking on Lifecycle->Install->Run gap[install].
+the Maven 2 Integration plugin creates a new "Maven Projects" pane on the right hand side of the editor where you can choose a (sub)project and compile it by right-clicking on Lifecycle->Install->Run gap[install]. (General Architecture for Proofs (root))
 
 
 = Eclipse =
