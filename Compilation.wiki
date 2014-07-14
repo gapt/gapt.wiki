@@ -4,7 +4,7 @@
 ==Required Software==
   * Java JDK - minimum version: 1.6
   * Maven2 - minimum version: 3.0.4
-  * Zinc (optional) - minimum version 0.2.2
+  * Zinc (optional) - minimum version 0.3.5
   * Subversion
   * Prover 9
   * MiniSat
