@@ -63,18 +63,12 @@ the Maven 2 Integration plugin creates a new "Maven Projects" pane on the right 
 
 
 = Eclipse =
-*this is outdated*
 
- # First check which version of Eclipse is supported by the scala plugin http://www.assembla.com/spaces/scala-ide/wiki/Getting_Started
- # Download the right version of eclipse
- # make sure Subversion client API (JavaHL) is installed on your machine. install on ubuntu/debian using 
-sudo apt-get install libsvn-java
- # install using the eclipse new software installation: Maven, subeclipse, scala and m2eclipse-scala:
-  # http://m2eclipse.sonatype.org/installing-m2eclipse.html
-  # http://subclipse.tigris.org/servlets/ProjectProcess?pageID=p4wYuA
-  # http://www.assembla.com/spaces/scala-ide/wiki/Getting_Started
-  # http://www.assembla.com/wiki/show/scala-ide/With_M2Eclipse
- # restart eclipse
- # Checkout the project outside of eclipse into the eclipse workspace (i.e. from the command prompt)
- # import the project into eclipse using import existing maven project
- # switch to Scala perspective (from the windows tab)
+ # Download the Bundle of the Scala 2.11 IDE for Eclipse: http://scala-ide.org/download/sdk.html 
+ # Change -Xmx4096 in eclipse.ini if you got more than 4 Go of memory and a 64 bits OS. Expect trouble with big project like gapt if you don't have both.
+ # Go to /File/Import/Maven/Check out Maven Projects from SCM
+ # click on Find more SCM connectors in the m2e  Marketplace
+ # install m2e-subversive for subversion (you will after restart be prompted to install Svn Connector, choose SVN Kit 1.8.3)
+ # After eclipse restart again /File/Import/Maven/Check out Maven Projects from SCM 
+ # Choose svn and enter http://gapt.googlecode.com/svn/trunk/
+ # Click on finish. That is you've got a fully configured Scala Maven multi-modules project.
