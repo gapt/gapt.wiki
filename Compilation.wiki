@@ -4,11 +4,13 @@
 ==Required Software==
   * Java JDK - minimum version: 1.6
   * Maven - minimum version: 3.0.4
-  * Zinc (optional) - minimum version 0.3.5
   * Subversion
-  * Prover 9
-  * MiniSat
 
+==Recommended Software==
+  * Zinc - minimum version 0.3.5
+  * Prover9
+  * veriT
+  * MiniSat
 
 =Without any IDE=
 
