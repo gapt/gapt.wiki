@@ -50,6 +50,18 @@ compiles the given project list and all of its dependencies
 
 enables offline mode and only uses the local repository (for linux: ~/.m2/repository)
 
+{{{mvn install -DskipITs}}}
+
+skips the integration tests.
+
+{{{
+mvn install -T8
+# or
+mvn install -T1.5C # 1.5 threads per core
+}}}
+
+sets the thread count.
+
 {{{mvn -DfailIfNoTests=false -Dtest=<name> test}}}
 
 runs only the test specified by the give name of a class.
