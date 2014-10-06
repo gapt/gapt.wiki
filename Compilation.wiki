@@ -14,9 +14,9 @@
 
 =Without any IDE=
 
- * check that Prover9 is installed and the programs prover9, prooftrans and tptp_to_ladr are accessible in your execution path. (for details see the [Installation] page)
+ * Check that the required software as listed above is installed.
 
- * use Subversion to checkout the source code, as explained in the [http://code.google.com/p/gapt/source/checkout Source page].
+ * Use Subversion to checkout the source code, as explained in the [http://code.google.com/p/gapt/source/checkout Source page].
 
  * Setup Zinc (optional):
  [https://github.com/typesafehub/zinc Zinc] is a compile server which will speed up the compilation process. Since the link on the front page is a bit outdated, you can download it from the official [http://repo.typesafe.com/typesafe/zinc/com/typesafe/zinc/dist repository].
@@ -26,12 +26,12 @@
 zinc -start
 }}}
 
- * in the source folder, execute:
+ * In the source folder, execute:
 {{{
 mvn install
 }}}
 
- * enjoy, while maven will automatically download all the required software (including the scala compiler), compile the code and run the tests.
+ * Enjoy, while maven will automatically download all the required software (including the scala compiler), compile the code and run the tests.
 
 For more information on the use of maven in gapt, see the [Maven] page.
 
