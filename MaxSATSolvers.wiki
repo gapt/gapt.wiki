@@ -1,0 +1,17 @@
+#summary An overview of all supported MaxSAT Solvers of GAP
+
+= Introduction =
+
+The implementation of the TreeGrammarDecomposition algorithm makes use of MaxSAT Solvers.
+Since there are plenty of them available an Interface for
+calling them with shell command has been implemented.
+Below you can see where to download the supported versions.
+
+
+= Details =
+
+|| *Solver* || *Version/Commit* || *Link to binary* || *Notes* || *Name of bin in PATH* ||
+|| QMaxSAT || qmaxsat14.04a || [https://sites.google.com/site/qmaxsat/maxsat2014-1/qmaxsat14.04auto-glucose3_static?attredirects=0&d=1 qmaxsat14.04auto-glucose3_static] || || qmaxsat ||
+|| ToySAT || d28e3efc3c41cedb196b44cd6740f79f769ffd70 || [https://github.com/msakai/toysolver toysat] || Follow installation steps on github || toysat ||
+|| ToySolver || d28e3efc3c41cedb196b44cd6740f79f769ffd70 || [https://github.com/msakai/toysolver toysolver] || Follow installation steps on github  || toysolver ||
+|| MiniMaxSAT || minimaxsat1.0 || [https://github.com/izquierdo/tesis_postgrado/tree/master/src/MiniMaxSat minimaxsat1.0] || || minimaxsat ||
