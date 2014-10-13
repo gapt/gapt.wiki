@@ -12,7 +12,7 @@ Below you can see where to download the supported versions.
 = Details =
 
 || *Solver* || *Version/Commit* || *Link to binary* || *Notes* || *Name of bin in PATH* ||
-|| QMaxSAT || qmaxsat v0.4a || https://sites.google.com/site/qmaxsat/download/qmaxsat-v0.4a.tgz || || qmaxsat ||
+|| QMaxSAT || qmaxsat 14.04 || https://sites.google.com/site/qmaxsat/maxsat2014-1/qmaxsat14.04auto-glucose3_static || || qmaxsat ||
 || ToySAT || d28e3efc3c41cedb196b44cd6740f79f769ffd70 || [https://github.com/msakai/toysolver toysat] || Follow installation steps on github || toysat ||
 || ToySolver || d28e3efc3c41cedb196b44cd6740f79f769ffd70 || [https://github.com/msakai/toysolver toysolver] || Follow installation steps on github  || toysolver ||
 || MiniMaxSAT || minimaxsat1.0 || [https://github.com/izquierdo/tesis_postgrado/tree/master/src/MiniMaxSat minimaxsat1.0] || || minimaxsat ||
