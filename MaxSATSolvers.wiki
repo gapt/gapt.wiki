@@ -1,4 +1,5 @@
 #summary An overview of all supported MaxSAT Solvers of GAP
+#labels Phase-DevGuide,Phase-Deployment
 
 = Introduction =
 
