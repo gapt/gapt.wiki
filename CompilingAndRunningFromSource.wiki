@@ -1,0 +1,79 @@
+#labels Featured,Phase-EndUserDoc,Phase-Deployment
+== Compiling and running GAPT from source ==
+
+In order to compile the system and get basic functionality, you will need the following software:
+
+  * Subversion (svn):
+{{{ 
+sudo apt-get install subversion 
+}}}
+  * maven (>= 3.0.4):
+{{{
+sudo apt-get install maven 
+}}}
+  * Java JDK (>= 1.6):
+{{{ 
+sudo apt-get install java7-jdk 
+}}}
+
+Then you have to [http://code.google.com/p/gapt/source/checkout checkout the source code]:
+
+{{{ 
+svn co http://gapt.googlecode.com/svn/trunk/ gapt-read-only 
+}}}
+
+or
+ 
+{{{ 
+svn checkout https://gapt.googlecode.com/svn/trunk/ gapt --username your_username 
+}}}
+
+if you are a registered developer.
+
+Go to the source directory (`cd gapt-read-only/source` or `cd gapt/source`) and execute:
+
+{{{
+mvn install
+}}}
+
+This will take a while the first time. Once it is finished, you can execute GAPT by running:
+
+{{{
+./cli.sh
+}}}
+or
+{{{
+./gui.sh
+}}}
+
+The first script starts GAPT in an interactive scala shell. If you don't know how to use a scala shell, take a look in the user's manual inside the `doc` directory. There are some examples there you can follow to get used to the shell. By typing `help()` in this shell and then `enter` you will see a list of available functions of GAPT.
+
+The second script opens prooftool, an interface to visualize proofs.
+
+
+=== Optional software ===
+
+  * [https://github.com/typesafehub/zinc zinc] (>= 0.3.5): Scala's incremental compilation (makes compilation faster). It can be started by running `zinc -start`.
+  * prover9: resolution prover used in the cut-elimination and cut-introduction algorithms
+{{{
+sudo apt-get install prover9
+sudo apt-get install ladr4-apps
+}}}
+  * [http://www.verit-solver.org/ veriT]: used for the cut-introduction algorithm
+  * MiniSAT: used for the cut-introduction algorithm
+{{{
+sudo apt-get install minisat
+}}}
+  * [http://code.google.com/p/gapt/wiki/MaxSATSolvers MaxSAT]: used for the cut-introduction algorithm
+
+
+=== MacOS X Specifics ===
+
+The built-in terminal application of MacOS X needs the following environment variable set
+
+{{{ 
+export JAVA_TOOL_OPTIONS='-Dfile.encoding=UTF-8'
+}}}
+
+in order to compile gapt.
+
