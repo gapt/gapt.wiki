@@ -58,7 +58,7 @@ the Maven 2 Integration plugin creates a new "Maven Projects" pane on the right 
 = Eclipse =
 
  # Download the Bundle of the Scala 2.11 IDE for Eclipse: http://scala-ide.org/download/sdk.html 
- # Change -Xmx4096 in eclipse.ini if you got more than 4 Go of memory and a 64 bits OS. Expect trouble with big project like gapt if you don't have both.
+ # Change -Xmx4096m in eclipse.ini if you got more than 4 Go of memory and a 64 bits OS. Expect trouble with big project like gapt if you don't have both.
  # Go to /File/Import/Maven/Check out Maven Projects from SCM
  # click on Find more SCM connectors in the m2e  Marketplace
  # install m2e-subversive for subversion (you will after restart be prompted to install Svn Connector, choose SVN Kit 1.8.3)
