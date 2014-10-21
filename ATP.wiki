@@ -1,5 +1,5 @@
 #summary Guide to the interactive theorem prover ATP
-#labels Phase-EndUserDoc,Featured
+#labels Phase-EndUserDoc
 
 = Introduction =
 
