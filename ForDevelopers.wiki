@@ -308,4 +308,10 @@ It consists mainly of:
 
 The Maven 2 Integration plugin creates a new "Maven Projects" pane on the right hand side of the editor where you can choose a (sub)project and compile it by right-clicking on Lifecycle->Install->Run gap[install]. (General Architecture for Proofs (root))
 
+----
 
+== Package dependencies ==
+
+GAPT is divided into different packages which should be minimally dependent on each other. So only the dependent projects have to be compiled for a certain package to be used.
+An overview of the exact dependencies of every package can be found 
+[https://docs.google.com/leaf?id=0B7LbY7bJaltlNThjMDQ3M2EtYWY1My00ZmM3LWFjZGQtYWZiZDMxYmRiMWUy&hl=en_US here].
