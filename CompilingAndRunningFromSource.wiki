@@ -1,4 +1,6 @@
+#summary How to compile and run GAPT from source
 #labels Featured,Phase-EndUserDoc,Phase-Deployment
+
 == Compiling and running GAPT from source ==
 
 In order to compile the system and get basic functionality, you will need the following software:
@@ -76,4 +78,3 @@ export JAVA_TOOL_OPTIONS='-Dfile.encoding=UTF-8'
 }}}
 
 in order to compile gapt.
-
