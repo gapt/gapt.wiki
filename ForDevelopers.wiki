@@ -249,6 +249,7 @@ The SVN repository must contain only source files, maven's pom.xml files and res
 
 === Useful commands ===
 
+  * `svn up`: update the local copy
   * `svn status`: shows which files are modified
   * `svn diff`: shows all local changes
   * `svn diff file`: shows the local changes of file
