@@ -290,24 +290,11 @@ mkdir -p ~/.vim/{ftdetect,indent,syntax} && for d in ftdetect indent syntax ; do
  # Choose svn and enter http://gapt.googlecode.com/svn/trunk/
  # Click on finish. That is you've got a fully configured Scala Maven multi-modules project.
 
-=== IntelliJ Idea ===
+=== IntelliJ IDEA ===
 
-_Attention: This description might be deprecated, as it uses Maven 2!_
+You can directly import gapt as a maven project (choose "import project from external model/maven" in the import dialog and then check "search for projects recursively").  IDEA will then download the dependencies and prompt you to install the Scala plugin if you haven't already.
 
-Since maven and subversion support are already packed with idea, you can just follow the instructions on http://confluence.jetbrains.net/display/SCA/Getting+Started+with+IntelliJ+IDEA+Scala+Plugin
-
-It consists mainly of:
-
- # install the Scala SDK
- # get Idea from http://www.jetbrains.com/idea/download/index.html
- # for Linux, untar wherever you want, e.g. to /opt 
- # set the M2_HOME shell variable to point at the location of your maven installation (for Ubuntu and Fedora, the correct path is /usr/share/maven2)
- # start up Idea and choose "Manage Plugins" on the startup screen - alternatively choose File-Settings from the menubar and go to the "Plugins" pane
- # from the "Available" tab, right-click 'Scala' and choose "Download and Install"
- # with the same procedure, install the 'Maven 2 Integration' plugin
- # restart idea
-
-The Maven 2 Integration plugin creates a new "Maven Projects" pane on the right hand side of the editor where you can choose a (sub)project and compile it by right-clicking on Lifecycle->Install->Run gap[install]. (General Architecture for Proofs (root))
+Note that this will only show the `source` folder in project view; if you want to see the examples as well, open the project structure and add a new Java module with the "content root" set to the root dir of the gapt project.  You might also want to add the maven modules and dependencies as dependencies for this module for auto-completion to work.
 
 ----
 
