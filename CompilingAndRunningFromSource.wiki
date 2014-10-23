@@ -61,6 +61,8 @@ The second script opens prooftool, an interface to visualize proofs.
 sudo apt-get install prover9
 sudo apt-get install ladr4-apps
 }}}
+Note: Some repositories contain the version 200902a of these packages, but if you install version 200911a more proofs will be parsed.
+
   * [http://www.verit-solver.org/ veriT]: used for the cut-introduction algorithm
   * MiniSAT: used for the cut-introduction algorithm
 {{{
