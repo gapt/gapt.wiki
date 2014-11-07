@@ -158,11 +158,11 @@ The logical languages available in GAPT are implemented in the package at.logic.
 
 The way different languages are implemented in GAPT has several advantages, but also some disadvantes, compared to other methods.
 
-*) It avoids code duplication since code from the more fundamental languages can be easily lifted to the languages which are built on top.
+  * It avoids code duplication since code from the more fundamental languages can be easily lifted to the languages which are built on top.
 
-*) It allows to express some properties of algorithms in Scala's type system, e.g. that application of substitution to a Formula yields a Formula.
+  * It allows to express some properties of algorithms in Scala's type system, e.g. that application of substitution to a Formula yields a Formula.
 
-*) Switching of layers is possible in principle, but is not automatic. E.g. if a user creates a HOLExpression that actually fulfills the constraints of FOLExpression (i.e. it contains no ``properly higher order'' material), its type (in Scala) is still HOLExpression. To obtain a copy of the object as a FOLExpression, the object has to be re-created - for the concrete case of getting a FOLExpression from a HOLExpression, the appropriate algorithm is implemented in at.logic.algorithms.fol.hol2fol.
+  * Switching of layers is possible in principle, but is not automatic. E.g. if a user creates a HOLExpression that actually fulfills the constraints of FOLExpression (i.e. it contains no ``properly higher order'' material), its type (in Scala) is still HOLExpression. To obtain a copy of the object as a FOLExpression, the object has to be re-created - for the concrete case of getting a FOLExpression from a HOLExpression, the appropriate algorithm is implemented in at.logic.algorithms.fol.hol2fol.
 
 == Maven ==
 
