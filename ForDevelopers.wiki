@@ -119,9 +119,11 @@ On the other hand, we want to exploit the fact that many logical languages can b
 
 A central design choice was to take as the fundamental language the *typed lambda calculus* (package at.logic.language.lambda). Every other language is implemented ``on top'' of typed lambda calculus. Every language implemented in this way needs to provide at least the following:
 
-1) A trait named XXXExpression extending LambdaExpression that represents the set of expressions of this language.
-2) An implementation of FactoryA which is responsible for the creation of the expressions of this language.
-3) Classes extending the base constructors for LambdaExpression: Var, Const, App, Abs (representing the variables, constants, applications, and abstractions of typed lambda calculus respectively).
+  # A trait named XXXExpression extending LambdaExpression that represents the set of expressions of this language.
+
+  # An implementation of FactoryA which is responsible for the creation of the expressions of this language.
+
+  # Classes extending the base constructors for LambdaExpression: Var, Const, App, Abs (representing the variables, constants, applications, and abstractions of typed lambda calculus respectively).
 
 Furthermore, traits may be provided to distinguish particular subsets of expressions (e.g. ``formulas'') from arbitrary expressions.
 
