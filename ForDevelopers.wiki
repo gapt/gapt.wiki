@@ -152,6 +152,65 @@ The logical languages available in GAPT are implemented in the package at.logic.
 
   * On top of higher-order logic, we have *schematic logic*, which can be seen as a version of higher-order arithmetic: it distinguishes a type ``Tindex'' intended to represent the integers, as well as constants for ``0'' and ``successor'' as in e.g. Peano Arithmetic.
 
+=== An example ===
+
+As an example, we show how to create the first-order atomic formula
+
+R(x, f(x)).
+
+We will first create the formula using the first-order language in GAPT. We contrast this by showing how to create the same formula using the (more general) higher-order language. We show how to apply a substitution in both languages, and finally observe that, even though the formulas have different Scala types, they are considered equal in the system.
+
+{{{
+// Create the formula and apply the substitution in FOL
+
+scala> import at.logic.language.fol.{FOLVar, FOLConst, Function => FOLFunction, Atom => FOLAtom, Substitution => FOLSubstitution}
+
+scala> val x = FOLVar("x")
+
+scala> val fx = FOLFunction("f", x::Nil)
+
+scala> val fol_Rxfx = FOLAtom("R", x::fx::Nil)
+fol_Rxfx: at.logic.language.fol.FOLFormula = R(x, f(x))
+
+scala> val c = FOLConst("c")
+
+scala> val fc = FOLFunction("f", c::Nil)
+
+scala> val folsub = FOLSubstitution( x, fc )
+
+scala> val folres = folsub( fol_Rxfx )
+folres: at.logic.language.fol.FOLFormula = R(f(c), f(f(c)))
+
+
+// Create the same formula and substitution in HOL
+
+scala> import at.logic.language.hol.{HOLVar, HOLConst, Function => HOLFunction, Atom => HOLAtom, Substitution => HOLSubstitution}
+
+scala> val x = HOLVar("x", Ti)
+
+scala> val f = HOLConst("f", Ti -> Ti)
+
+scala> val fx = HOLFunction(f, x::Nil)
+
+scala> val R = HOLConst("R", Ti -> (Ti -> To) )
+
+scala> val hol_Rxfx = HOLAtom(R, x::fx::Nil)
+hol_Rxfx: at.logic.language.hol.HOLFormula = R:(ι->(ι->ο))(x:ι, f:(ι->ι)(x:ι):ι): o
+
+scala> val c = HOLConst("c", Ti)
+
+scala> val fc = HOLFunction(f, c::Nil)
+
+scala> val holsub = HOLSubstitution( x, fc )
+
+scala> val holres = holsub( hol_Rxfx )
+holres: at.logic.language.hol.HOLFormula = R:(ι->(ι->ο))(f:(ι->ι)(c:ι):ι, f:(ι->ι)(f:(ι->ι)(c:ι):ι):ι): o
+
+scala> holres == folres
+res22: Boolean = true
+}}}
+
+
 === Caveats ===
 
 The way different languages are implemented in GAPT has several advantages, but also some disadvantes, compared to other methods.
