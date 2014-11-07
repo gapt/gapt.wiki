@@ -105,6 +105,35 @@ You can find documentation on this xml format in the
 
 Please do not add your personal log4j.xml file to subversion, since this file should be changed according to a developer's or user's current needs.
 
+
+----
+
+== Logics in GAPT ==
+
+The main aim of GAPT is to provide a framework for the implementation of ``proof-theoretic algorithms'', i.e. algorithms that transform formal proofs/formulas into other formal proofs/formulas. Standard examples for such algorithms from the logical and proof-theoretic literature are cut-elimination and the extraction of Herbrand disjunctions. 
+
+An important aspect of formal logic is that there exist different languages in which formulas and proofs can be phrased: e.g. there are first-order logic, higher-order logic, and first-order arithmetic. 
+
+One of the design aims of GAPT is to allow developers wanting to implement algorithms/data structures only for one particular language, e.g. first-order logic, to do so without having to care about the presence of other languages in GAPT.
+
+On the other hand, we want to exploit the fact that many logical languages can be considered as sub-languages of one another, and often an algorithm that works on a fundamental language (e.g. substitution on lambda-terms) already *is* an algorithm which does the same thing on a less fundamental language (e.g. substitution on first-order terms). We want to allow reuse of code in this scenario to avoid code duplication.
+
+A central design choice was to take as the fundamental language the *typed lambda calculus* (package at.logic.language.lambda). Every other language is implemented ``on top'' of typed lambda calculus. Every language implemented in this way needs to provide at least the following:
+
+1) A trait named XXXExpression extending LambdaExpression that represents the set of expressions of this language.
+2) An implementation of FactoryA which is responsible for the creation of the expressions of this language.
+3) Classes extending the base constructors for LambdaExpression: Var, Const, App, Abs (representing the variables, constants, applications, and abstractions of typed lambda calculus respectively).
+
+Furthermore, traits may be provided to distinguish particular subsets of expressions (e.g. ``formulas'') from arbitrary expressions.
+
+As a concrete example, we discuss the implementation of *higher-order logic* on top of typed lambda calculus. In theory, higher-order logic is ``typed lambda calculus with two distinguished types i (individuals) and o (booleans) and some distinguished logical constants "and", "or", etc. Formulas are defined as ``expressions of type o.'' This leads to the following implementation (package at.logic.language.hol):
+
+1) There is a trait HOLExpression extending LambdaExpressions. The trait carries an the object HOLFactory (see 2) and provides default implementations for some fundamental methods.
+
+2) The object HOLFactory is responsible for calling the appropriate constructors of Var, Const, Abs, and App. In addition, it makes sure that such HOLExpressions which are of type o are outfitted with the "HOLFormula" trait, making the logical type "o" visible on the level of the Scala type system. Finally, the factory provides a method mapping known symbols (i.e. names) of logical connectives to the HOLExpressions representing the logical connectives.
+
+3) Classes HOLVar, HOLConst, HOLApp, HOLAbs are defined. Here, we do not need any additional implementation, but just fix the Scala-types of the objects (i.e. while in lambda calculus, an App consists of two LambdaExpressions, in HOL, a HOLApp consists of two HOLExpressions). Furthermore, objects constructing the fundamental logical connectives such as conjunction (object And), universal quantification (object AllQ) etc. are defined to provide the public interface of the higher-order language.
+
 ----
 
 == Maven ==
