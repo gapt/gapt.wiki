@@ -138,21 +138,21 @@ As a concrete example, we discuss the implementation of *higher-order logic* on 
 
 This implementation of higher-order logic now allows to have a single implementation of the ``substitution algorithm'':
 
-* In the typed lambda calculus, the substitution algorithm replaces all occurrences of a variable by a lambda term of the same type. This algorithm is implemented in at.logic.language.lambda.Substitution.
+  * In the typed lambda calculus, the substitution algorithm replaces all occurrences of a variable by a lambda term of the same type. This algorithm is implemented in at.logic.language.lambda.Substitution.
 
-* In higher-order logic, the substitution algorithm replaces all occurrences of a variable by a higher-order expression of the same type. This is implemented in at.logic.language.hol by calling the substitution algorithm of the typed lambda calculus and casting the output from LambdaExpression to HOLExpression. Additionally, we know that applying a substitution to a formula yields a formula - this is implemented as well by casting.
+  * In higher-order logic, the substitution algorithm replaces all occurrences of a variable by a higher-order expression of the same type. This is implemented in at.logic.language.hol by calling the substitution algorithm of the typed lambda calculus and casting the output from LambdaExpression to HOLExpression. Additionally, we know that applying a substitution to a formula yields a formula - this is implemented as well by casting.
 
 === Available Languages ===
 
 The logical languages available in GAPT are implemented in the package at.logic.syntax.language. We give here a short high-level description of the implemented languages.
 
-*) The most basic language is the *typed lambda calculus*, providing variables, constants, application and abstraction.
+  * The most basic language is the *typed lambda calculus*, providing variables, constants, application and abstraction.
 
-*) On top of the typed lambda calculus, we have *higher order logic*, adding two distinguished types i (individuals) and o (booleans), as well as the logical connectives.
+  * On top of the typed lambda calculus, we have *higher order logic*, adding two distinguished types i (individuals) and o (booleans), as well as the logical connectives.
 
-*) On top of higher-order logic, we have *first order logic*, which is higher-order logic restricted to formulas containing only constants and variables of restricted types (e.g. no variables of type i -> i, no constants of type (i -> i) -> i). First-order logic distinguishes ``terms'' from arbitrary expressions. This provides the notion of ``first-order logic'' known from logic textbooks (hiding its implementation on top of higher-order logic/lambda calculus).
+  * On top of higher-order logic, we have *first order logic*, which is higher-order logic restricted to formulas containing only constants and variables of restricted types (e.g. no variables of type i -> i, no constants of type (i -> i) -> i). First-order logic distinguishes ``terms'' from arbitrary expressions. This provides the notion of ``first-order logic'' known from logic textbooks (hiding its implementation on top of higher-order logic/lambda calculus).
 
-*) On top of higher-order logic, we have *schematic logic*, which can be seen as a version of higher-order arithmetic: it distinguishes a type ``Tindex'' intended to represent the integers, as well as constants for ``0'' and ``successor'' as in e.g. Peano Arithmetic.
+  * On top of higher-order logic, we have *schematic logic*, which can be seen as a version of higher-order arithmetic: it distinguishes a type ``Tindex'' intended to represent the integers, as well as constants for ``0'' and ``successor'' as in e.g. Peano Arithmetic.
 
 === Caveats ===
 
