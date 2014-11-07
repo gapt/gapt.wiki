@@ -158,7 +158,7 @@ As an example, we show how to create the first-order atomic formula
 
 R(x, f(x)).
 
-We will first create the formula using the first-order language in GAPT. We contrast this by showing how to create the same formula using the (more general) higher-order language. We show how to apply a substitution in both languages, and finally observe that, even though the formulas have different Scala types, they are considered equal in the system.
+We will first create the formula using the first-order language in GAPT. We contrast this by showing how to create the same formula using the (more general) higher-order language. We show how to apply a substitution in both languages; internally, the substitution algorithm being applied is the same in both cases. We finally observe that, even though the formulas have different Scala types, they are considered equal in the system.
 
 {{{
 // Create the formula and apply the substitution in FOL
