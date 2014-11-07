@@ -164,6 +164,8 @@ The way different languages are implemented in GAPT has several advantages, but 
 
   * When implementing an algorithm for a basic language (e.g. substitution in the lambda calculus) that is intended to be used by a higher language (e.g. substitution in higher order logic), one wants to keep the correct Scala types (e.g. the lambda calculus substitution should produce a HOLExpression when given a HOLExpression). This usually (i.e. when using syntactic material supplied to the algorithm) happens automatically thanks to the use of the factory. Sometimes, though, an algorithm may introduce new syntactic material, and it may not always be obvious from which language to take that material. There does not seem to be a general way to solve this problem in our context, although we have been able to treat all particular cases so far.
 
+----
+
 == Maven ==
 
 Gapt is divided into more than 50 subprojects to speed up compilation. In order to depend on a group of subprojects, the dependencies directories contain pom files for the algorithms, parsing and syntax project groups. 
