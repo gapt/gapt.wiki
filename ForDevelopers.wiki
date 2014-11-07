@@ -206,6 +206,8 @@ scala> val holsub = HOLSubstitution( x, fc )
 scala> val holres = holsub( hol_Rxfx )
 holres: at.logic.language.hol.HOLFormula = R:(ι->(ι->ο))(f:(ι->ι)(c:ι):ι, f:(ι->ι)(f:(ι->ι)(c:ι):ι):ι): o
 
+// The result in FOL is the same as the result in HOL
+
 scala> holres == folres
 res22: Boolean = true
 }}}
