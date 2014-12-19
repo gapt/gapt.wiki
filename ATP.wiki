@@ -7,13 +7,12 @@ The ATP theorem prover supports automatic, semi-automatic and interactive modes
 
 
 = Installation =
-ATP can be either downloaded as an executable jar (contains the scala language files so a bit big) or it can be created using maven
 
-in order to create it using maven run
+ATP can built from source using SBT:
 {{{
-mvn package
+sbt assembly
 }}}
-and the jar atp-1.0-SNAPSHOT-main.jar can be found in provers/atp/target
+Then run ./atp.sh.
 
 = Usage =
 
@@ -22,9 +21,9 @@ and the jar atp-1.0-SNAPSHOT-main.jar can be found in provers/atp/target
 ATP is executed in a completely automatic mode in the test file of the prover (ProverTest.scala). See this file for more information
 
 == Interactive and Semi-automatic modes ==
-executing the jar
+executing atp
 {{{
-java -jar <the jar file>
+./atp.sh
 }}}
 starts ATP in interactive mode. help gives the available commands. Right now a very limited set of commands is available.
 ATP supports only first order logic for now (with integrated subsumption and paramodulation).

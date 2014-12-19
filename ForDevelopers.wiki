@@ -63,7 +63,7 @@ Please do not use println for debugging and warning messages, instead use the lo
 
 We use slfj in order not to commit to any specific logging mechanism. The current default is to use log4j. 
 
-To enable logging output using log4j, a log4j.xml configuration file must be added into the classpath. For example, to use logging with the cli.sh script, put a log4j.xml file in the same directory from which you run cli.sh. To use logging when running tests (i.e. using "mvn test"), the log4j.xml file must be put in the test/resources directory of the test to be logged.
+To enable logging output using log4j, a log4j.xml configuration file must be added into the classpath. For example, to use logging with the cli.sh script, put a log4j.xml file in the same directory from which you run cli.sh. To use logging when running tests (i.e. using "sbt test"), the log4j.xml file must be put in gapt/src/test/resources.
 
 The following example log4j.xml file (a) logs all output (i.e. "trace" level and above, from all loggers) to the standard output ("console" appender), and (b) logs all output from the "at.logic.transformations.skolemization.skolemize" object (note the "$" at the end of the name!) to the file "/tmp/log-skolemize.txt" (i.e. using the "skolemFile" appender).
 
@@ -227,145 +227,24 @@ The way different languages are implemented in GAPT has several advantages, but 
 
 ----
 
-== Maven ==
+== SBT ==
 
-Gapt is divided into more than 50 subprojects to speed up compilation. In order to depend on a group of subprojects, the dependencies directories contain pom files for the algorithms, parsing and syntax project groups. 
+gapt is built using SBT.  Run `sbt` in the root directory of the gapt project to get a nice shell.
 
-Since maven treats each subproject as its own library, it first checks the online and local repositories for the dependencies which include the other subprojects. A simple `mvn compile` or `mvn test` will not suffice for complete compilation, you really need to use `mvn install` (which includes the compile and test phase).
+=== Useful commands in the SBT shell ===
 
-=== Useful commands ===
-
-  * `mvn install`: compiles and installs GAPT
-  * `mvn install -DSkipTests`: compiles and installs skipping tests
-  * `mvn install -DskipITs`: compiles and installs skipping integration tests
-  * `mvn install -T8` or `mvn install -T1.5C`: sets the thread count (8) or the thread count per core (1.5 threads per core)
-  * `mvn install -pl dir1/project1,dir2/project2,...,dirn/projectn`: compiles and installs only projects 1 to n
-  * `mvn install -am -pl dir1/project1,dir2/project2,...,dirn/projectn`: compiles and installs only projects 1 to n and their dependencies
-  * `mvn clean`: cleans all compiled projects (`target` directories)
-  * `rm -rf ~/.m2/repository/at`: cleans all installed projects (used this when you get weird compilation errors even after a `clean` due to structural changes such as packages, interfaces, etc.)
-
-=== POM Guide ===
-
-In order to add resources and config directories (or anything else in maven) , please read this short [http://maven.apache.org/guides/introduction/introduction-to-the-pom.html POM guide].
-
-=== Creating an executable jar ===
-
-In order to make a specific jar of a specific module executable. you need to add a main method in some object within the project: at.logic.mypackage.Myobject
-
-and add the following to the specific project pom:
-
-{{{
-  <build>
-    <plugins>
-       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-assembly-plugin</artifactId>
-          <executions>
-            <execution>
-               <goals>
-                 <goal>attached</goal>
-               </goals>
-               <phase>package</phase>
-               <configuration>
-                 <descriptorRefs>
-                   <descriptorRef>jar-with-dependencies</descriptorRef>
-                </descriptorRefs>
-                <archive>
-                  <manifest>
-                    <mainClass>at.logic.mypackage.Myobject</mainClass>
-                  </manifest>
-                </archive>
-              </configuration>
-           </execution>
-        </executions>
-      </plugin>
-    </plugins>
-  </build>
-}}}
-
-=== Stand-alone jar ===
-
-In order to create a stand-alone jar first create the following file in the requested module:
-{{{
-src/assemble/jar.xml
-}}}
-And place in it the following text. You can modify the exclude files as required
-{{{
-<assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0"
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0 http://maven.apache.org/xsd/assembly-1.1.0.xsd">
-  <id>main</id>
-  <formats>
-    <format>jar</format>
-  </formats>
-  <includeBaseDirectory>false</includeBaseDirectory>
-  <dependencySets>
-    <dependencySet>
-      <unpack>true</unpack>
-      <scope>runtime</scope>
-      <excludes>
-        <!--<exclude>org.scala-lang:scala-library</exclude>--> <!-- should be excluded only if intended to be executed within the scala interactive shell-->
-        <exclude>org.scala-tools.testing:specs</exclude>
-        <exclude>org.mockito:mockito-all</exclude>
-        <exclude>org.scala-tools.testing:scalatest</exclude>
-        <exclude>org.scala-tools.testing:scalacheck_2.7.7</exclude>
-      </excludes>
-    </dependencySet>
-  </dependencySets>
-  <fileSets>
-    <fileSet>
-      <directory>${project.outputDirectory}</directory>
-    </fileSet>
-  </fileSets>
-
-</assembly>
-}}}
-Then add the following lines to your module pom.xml file
-{{{
- <build>
-    <plugins>
-      <plugin>
-        <artifactId>maven-assembly-plugin</artifactId>
-        <version>2.2-beta-5</version>
-        <configuration>
-          <descriptors>
-            <descriptor>src/assemble/jar.xml</descriptor>
-          </descriptors>
-          <archive>
-            <manifest>
-              <mainClass>at.logic.my.package.Main</mainClass>
-              <addClasspath>true</addClasspath>
-            </manifest>
-            <manifestEntries>
-              <Class-Path>./</Class-Path> <!-- to add the jar directory to the classpath -->
-            </manifestEntries>
-          </archive>
-        </configuration>
-        <executions>
-          <execution>
-            <id>make-assembly</id> <!-- this is used for inheritance merges -->
-            <phase>package</phase> <!-- append to the packaging phase. -->
-            <goals>
-              <goal>single</goal> <!-- goals == mojos -->
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
-    </plugins>
-  </build>
-}}}
-To create the jar run
-{{{
-mvn package
-}}}
-
-----
+  * `test`: Compile everything, and run all the tests.
+  * `testQuick`: Compile everything, and run just the tests that failed last time.
+  * `testOnly at.logic.calculi.lk.LKT<Tab>`: Compile everything, and run only this single test (tab-completion works, at least after you have compiled the tests once).
+  * `compile`: Just compile the non-test code.
+  * `assembly`: Produce a jar with all dependencies included.
+  * `doc`: Generate the scaladocs.
 
 == SVN ==
 
-The SVN repository must contain only source files, maven's pom.xml files and resources required by the code. Before committing into the repository please always make sure to:
-  # svn-update your copy.
-  # clean, recompile and run all tests.
+The SVN repository should not contain generated files.  The ones generated by SBT and the major IDEs are ignored by default, so you don't have to worry about that.  Before committing into the repository please always make sure to:
+  # svn update your copy.
+  # Run all tests.
 
 === Useful commands ===
 
@@ -393,33 +272,33 @@ You are free to choose whatever environment you prefer. Here are just a few sugg
 
 === Vim ===
 
-To get syntax highlighting for scala on vim, please install [https://github.com/derekwyatt/vim-scala this]. Or execute:
+To get syntax highlighting for scala on vim, you can install the [https://github.com/derekwyatt/vim-scala vim-scala plugin] via [https://github.com/junegunn/vim-plug vim-plug]:
+{{{
+Plug 'derekwyatt/vim-scala'
+}}}
 
+Or manual download:
 {{{
 mkdir -p ~/.vim/{ftdetect,indent,syntax} && for d in ftdetect indent syntax ; do wget --no-check-certificate -O ~/.vim/$d/scala.vim https://raw.githubusercontent.com/scala/scala-dist/master/tool-support/src/vim/$d/scala.vim; done
 }}}
 
-=== Eclipse ===
-
- # Download the Bundle of the Scala 2.11 IDE for Eclipse: http://scala-ide.org/download/sdk.html 
- # Change -Xmx4096m in eclipse.ini if you got more than 4 Go of memory and a 64 bits OS. Expect trouble with a big project like gapt if you don't have both.
- # Go to /File/Import/Maven/Check out Maven Projects from SCM
- # click on Find more SCM connectors in the m2e  Marketplace
- # install m2e-subversive for subversion (you will after restart be prompted to install Svn Connector, choose SVN Kit 1.8.3)
- # After eclipse restart again /File/Import/Maven/Check out Maven Projects from SCM 
- # Choose svn and enter http://gapt.googlecode.com/svn/trunk/
- # Click on finish. That is you've got a fully configured Scala Maven multi-modules project.
+If you're particularly adventurous, you can use Eclipse's autocompletion via [http://eclim.org/ eclim].
 
 === IntelliJ IDEA ===
 
-You can directly import gapt as a maven project (choose "import project from external model/maven" in the import dialog and then check "search for projects recursively").  IDEA will then download the dependencies and prompt you to install the Scala plugin if you haven't already.
+If you install the scala plugin, you can directly import gapt as an IDEA project (File/Import Project... and then select the gapt/build.sbt file).
 
-Note that this will only show the `source` folder in project view; if you want to see the examples as well, open the project structure and add a new Java module with the "content root" set to the root dir of the gapt project.  You might also want to add the maven modules and dependencies as dependencies for this module for auto-completion to work.
+=== Eclipse ===
 
-----
+Download the Scala IDE: http://scala-ide.org/
 
-== Package dependencies ==
+Change -Xmx4096m in eclipse.ini if you got more than 4 Go of memory and a 64 bits OS. Expect trouble with a big project like gapt if you don't have both.
 
-GAPT is divided into different packages which should be minimally dependent on each other. So only the dependent projects have to be compiled for a certain package to be used.
-An overview of the exact dependencies of every package can be found 
-[https://docs.google.com/leaf?id=0B7LbY7bJaltlNThjMDQ3M2EtYWY1My00ZmM3LWFjZGQtYWZiZDMxYmRiMWUy&hl=en_US here].
+Install the [https://github.com/typesafehub/sbteclipse sbteclipse plugin for SBT].  Or just paste this in your shell if you trust me:
+{{{
+mkdir -p ~/.sbt/0.13/plugins && echo 'addSbtPlugin("com.typesafe.sbteclipse" % "sbteclipse-plugin" % "2.5.0")' >>~/.sbt/0.13/plugins/build.sbt
+}}}
+
+Run `sbt eclipse` in the gapt directory.
+
+Go to /File/Import.../Existing Projects into Workspace

@@ -9,11 +9,12 @@ In order to compile the system and get basic functionality, you will need the fo
 {{{ 
 sudo apt-get install subversion 
 }}}
-  * maven (>= 3.0.4):
+  * SBT:
 {{{
-sudo apt-get install maven 
+echo "deb http://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list
+sudo apt-get update && sudo apt-get install sbt 
 }}}
-  * Java JDK (>= 1.6):
+  * Java JDK (>= 7):
 {{{ 
 sudo apt-get install java7-jdk 
 }}}
@@ -32,10 +33,10 @@ svn checkout https://gapt.googlecode.com/svn/trunk/ gapt --username your_usernam
 
 if you are a registered developer.
 
-Go to the source directory (`cd gapt-read-only/source` or `cd gapt/source`) and execute:
+Go to the source directory (`cd gapt-read-only` or `cd gapt`) and execute:
 
 {{{
-mvn install
+sbt assembly
 }}}
 
 This will take a while the first time. Once it is finished, you can execute GAPT by running:
@@ -55,7 +56,6 @@ The second script opens prooftool, an interface to visualize proofs.
 
 === Optional software ===
 
-  * [https://github.com/typesafehub/zinc zinc] (>= 0.3.5): Scala's incremental compilation (makes compilation faster). It can be started by running `zinc -start`.
   * prover9: resolution prover used in the cut-elimination and cut-introduction algorithms
 {{{
 sudo apt-get install prover9
