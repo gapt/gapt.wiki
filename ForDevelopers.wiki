@@ -299,6 +299,6 @@ Install the [https://github.com/typesafehub/sbteclipse sbteclipse plugin for SBT
 mkdir -p ~/.sbt/0.13/plugins && echo 'addSbtPlugin("com.typesafe.sbteclipse" % "sbteclipse-plugin" % "2.5.0")' >>~/.sbt/0.13/plugins/build.sbt
 }}}
 
-Run `sbt eclipse` in the gapt directory.
+Run `sbt eclipse` in the gapt directory.  YOU HAVE TO RUN `sbt eclipse` EVERY TIME THE `build.sbt` FILE CHANGES!
 
 Go to /File/Import.../Existing Projects into Workspace
