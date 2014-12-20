@@ -290,9 +290,7 @@ If you install the scala plugin, you can directly import gapt as an IDEA project
 
 === Eclipse ===
 
-Download the Scala IDE: http://scala-ide.org/
-
-Change -Xmx4096m in eclipse.ini if you got more than 4 Go of memory and a 64 bits OS. Expect trouble with a big project like gapt if you don't have both.
+Download the Scala IDE: http://scala-ide.org/download/sdk.html
 
 Install the [https://github.com/typesafehub/sbteclipse sbteclipse plugin for SBT].  Or just paste this in your shell if you trust me:
 {{{
