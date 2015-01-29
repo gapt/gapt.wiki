@@ -1,18 +1,61 @@
-#summary An overview of all supported MaxSAT Solvers of GAP
-#labels Phase-DevGuide,Phase-Deployment
+= An overview of all supported MaxSAT Solvers of GAP =
 
 = Introduction =
 
-The implementation of the TreeGrammarDecomposition algorithm makes use of MaxSAT Solvers.
-Since there are plenty of them available an Interface for
-calling them with shell command has been implemented.
-Below you can see where to download the supported versions.
-
+The implementation of the TreeGrammarDecomposition algorithm makes use of MaxSAT Solvers. Since there are plenty of them available an Interface for calling them with shell command has been implemented. Below you can see where to download the supported versions.
 
 = Details =
 
-|| *Solver* || *Version/Commit* || *Link to binary* || *Notes* || *Name of bin in PATH* ||
-|| QMaxSAT || qmaxsat 14.04 || [https://sites.google.com/site/qmaxsat/maxsat2014-1/qmaxsat14.04auto-glucose3_static qmaxsat14.04] || || qmaxsat ||
-|| ToySAT || d28e3efc3c41cedb196b44cd6740f79f769ffd70 || [https://github.com/msakai/toysolver toysat] || Follow installation steps on github || toysat ||
-|| ToySolver || d28e3efc3c41cedb196b44cd6740f79f769ffd70 || [https://github.com/msakai/toysolver toysolver] || Follow installation steps on github  || toysolver ||
-|| MiniMaxSAT || minimaxsat1.0 || [https://github.com/izquierdo/tesis_postgrado/tree/master/src/MiniMaxSat minimaxsat1.0] || || minimaxsat ||
+<table>
+  <tr><td>
+'''Solver'''
+</td><td>
+'''Version/Commit'''
+</td><td>
+'''Link to binary'''
+</td><td>
+'''Notes'''
+</td><td>
+'''Name of bin in PATH'''
+</td></tr>
+  <tr><td>
+QMaxSAT
+</td><td>
+qmaxsat 14.04
+</td><td>
+[https://sites.google.com/site/qmaxsat/maxsat2014-1/qmaxsat14.04auto-glucose3_static qmaxsat14.04]
+</td><td></td><td>
+qmaxsat
+</td></tr>
+  <tr><td>
+ToySAT
+</td><td>
+d28e3efc3c41cedb196b44cd6740f79f769ffd70
+</td><td>
+[https://github.com/msakai/toysolver toysat]
+</td><td>
+Follow installation steps on github
+</td><td>
+toysat
+</td></tr>
+  <tr><td>
+ToySolver
+</td><td>
+d28e3efc3c41cedb196b44cd6740f79f769ffd70
+</td><td>
+[https://github.com/msakai/toysolver toysolver]
+</td><td>
+Follow installation steps on github
+</td><td>
+toysolver
+</td></tr>
+  <tr><td>
+MiniMaxSAT
+</td><td>
+minimaxsat1.0
+</td><td>
+[https://github.com/izquierdo/tesis_postgrado/tree/master/src/MiniMaxSat minimaxsat1.0]
+</td><td></td><td>
+minimaxsat
+</td></tr>
+</table>

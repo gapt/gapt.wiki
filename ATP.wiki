@@ -1,17 +1,14 @@
-#summary Guide to the interactive theorem prover ATP
-#labels Phase-EndUserDoc
+= Guide to the interactive theorem prover ATP =
 
 = Introduction =
 
 The ATP theorem prover supports automatic, semi-automatic and interactive modes
 
-
 = Installation =
 
 ATP can built from source using SBT:
-{{{
-sbt assembly
-}}}
+
+<pre>sbt assembly</pre>
 Then run ./atp.sh.
 
 = Usage =
@@ -21,16 +18,13 @@ Then run ./atp.sh.
 ATP is executed in a completely automatic mode in the test file of the prover (ProverTest.scala). See this file for more information
 
 == Interactive and Semi-automatic modes ==
-executing atp
-{{{
-./atp.sh
-}}}
-starts ATP in interactive mode. help gives the available commands. Right now a very limited set of commands is available.
-ATP supports only first order logic for now (with integrated subsumption and paramodulation).
-The input clause set should be input in a format similar to Prover9. For example:
-{{{
-P(a). -P(x) | -P(x) | P(f(x)) | P(f(x)). -P(f(f(a))).
-}}}
 
+executing atp
+
+<pre>./atp.sh</pre>
+starts ATP in interactive mode. help gives the available commands. Right now a very limited set of commands is available. ATP supports only first order logic for now (with integrated subsumption and paramodulation). The input clause set should be input in a format similar to Prover9. For example:
+
+<pre>P(a). -P(x) | -P(x) | P(f(x)) | P(f(x)). -P(f(f(a))).</pre>
 = Known Issues =
+
 This is a preliminary version of the prover that supports only the given set of commands. Error management is not very well supported

@@ -1,51 +1,46 @@
-#summary FAQ for developers
-#labels Phase-DevGuide,Deprecated
+= FAQ for developers =
 
 = First Order Logic =
 
 == Where is it? ==
 
-    The central definitions are in fol.scala in the syntax/language/fol project. The classes follow the usual inductive definition where terms are constructed from variables, constants and functions and formulas are built from atoms and the operators for negation, conjunction, disjunction and existential and universal quantifiers. On the implementation level, FOL formulas and terms are subclasses of higher order formulas with restrictions on their respective type.
-
+<pre>The central definitions are in fol.scala in the syntax/language/fol project. The classes follow the usual inductive definition where terms are constructed from variables, constants and functions and formulas are built from atoms and the operators for negation, conjunction, disjunction and existential and universal quantifiers. On the implementation level, FOL formulas and terms are subclasses of higher order formulas with restrictions on their respective type.</pre>
 == How do I construct a term? ==
 
-     There are two ways to construct a term, one using a parser and one creating the objects by hand. Usually the first one is preferred, but if you extend the language package, you sometimes can not depend on the parser because it would create a dependency cycle in the project structure.
-
+<pre>There are two ways to construct a term, one using a parser and one creating the objects by hand. Usually the first one is preferred, but if you extend the language package, you sometimes can not depend on the parser because it would create a dependency cycle in the project structure.</pre>
 === Using the Parser ===
-         There are different parsers for languages defined, most important are those for FOL and HOL which are contained in the parsers/simple_parsing project. To create a FOLParser you can define a 
 
-
-`class MyParser(input: String) extends at.logic.parsing.readers.StringReader(input) with at.logic.parsing.language.simple.SimpleFOLParser` 
-
+<pre>There are different parsers for languages defined, most important are those for FOL and HOL which are contained in the parsers/simple_parsing project. To create a FOLParser you can define a </pre>
+```scala
+class MyParser(input: String) extends at.logic.parsing.readers.StringReader(input) with at.logic.parsing.language.simple.SimpleFOLParser
+```
 
 and parse a string by creating a new instance. Since the parser may return terms or formulas, you have to cast this to the correct type:
 
+```scala
+(new MyParser("P(a,f(x))")).getTerm().asInstanceOf[at.logic.language.fol.FOLFormula]
+```
 
-`(new MyParser("P(a,f(x))")).getTerm().asInstanceOf[at.logic.language.fol.FOLFormula]`
+should do the job. You can also look at the source code of the parse function in <code>source/cli/src/main/scala/cli/GAPScalaInteractiveShellLibrary.scala</code> of the CLI project.
 
+=== Manually Constructing Formulas ===
 
-should do the job. You can also look at the source code of the parse function in `source/cli/src/main/scala/cli/GAPScalaInteractiveShellLibrary.scala` of the CLI project.
+FOL is layered on HOL which itself is built upon Typed Lambda Calculus, so some of the classes you need are located in these packages. The imports
 
-=== Manually Constructing Formulas  ===
-
-FOL is layered on HOL which itself is built upon Typed Lambda Calculus, so some of the classes you need are located in these packages. The imports 
-
-{{{
-import at.logic.language.fol._
+```scala
+import at.logic.language.fol.*
 import at.logic.language.lambda.types.{->, To, Ti}
-import at.logic.language.lambda.typedLambdaCalculus._
-import at.logic.language.lambda.symbols._
-import at.logic.language.hol.logicSymbols._
-}}}
-
+import at.logic.language.lambda.typedLambdaCalculus.*
+import at.logic.language.lambda.symbols.*
+import at.logic.language.hol.logicSymbols.*
+```
 should make most of them available. Sometimes you want to check an expression for its type and you want to construct a descriptor for it. Variables of type o and i can be constructed via the Ti and To objects, alternatively package at.logic.language.lambda.types.Definitions contains the variables i and o which are already constructed from Ti() and To(). To create more complex types, the at.logic.language.lambda.types.-> object needs to be important (not to be confused with the method ->).
 
 Creating variables, constants and function applications requires a symbol to be passed. Variable symbols are defined in typed lambda calculus, but constant symbols are introduced in HOL.
 
 The following code constructs the term "x+1".
-
-{{{
+```scala
  val x :FOLTerm = FOLVar(VariableStringSymbol("x"))
  val one : FOLTerm = FOLConst(ConstantStringSymbol("1"))
  val f : FOLTerm = Function(ConstantStringSymbol("+"), List(x, one))
-}}}
+```

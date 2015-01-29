@@ -1,21 +1,15 @@
-#summary Additional material for the PxTP 2012 Worksop paper: Full replay of the Tape proof and instructions on how to create the replayed proof in GAPT.
-#labels Featured
+= Additional material for the PxTP 2012 Worksop paper: Full replay of the Tape proof and instructions on how to create the replayed proof in GAPT. =
 
 = The full Tape proof replay =
 
-<a href="http://www.logic.at/people/riener/pxtp2012/resproof_full.pdf">
-<img src="http://www.logic.at/people/riener/pxtp2012/resproof_full.jpg"/>
-</a>
+<a href="http://www.logic.at/people/riener/pxtp2012/resproof_full.pdf"> <img src="http://www.logic.at/people/riener/pxtp2012/resproof_full.jpg"/> </a>
 
 please click on the image to download the pdf.
 
 = Replay of the last inference (same as in paper) =
 
-<a href="http://www.logic.at/people/riener/pxtp2012/resproof_small.pdf">
-<img src="http://www.logic.at/people/riener/pxtp2012/resproof_small.jpg"/>
-</a>
+<a href="http://www.logic.at/people/riener/pxtp2012/resproof_small.pdf"> <img src="http://www.logic.at/people/riener/pxtp2012/resproof_small.jpg"/> </a>
 
-please click on the image to download the pdf.
-= Instructions =
+please click on the image to download the pdf. # Instructions
 
 (still missing)

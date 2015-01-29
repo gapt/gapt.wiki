@@ -1,5 +1,4 @@
-#summary You successfully downloaded the source code and created the project on your favorite IDE (or on the one that worked =), now what?
-#labels Phase-Deploy,Deprecated
+= You successfully downloaded the source code and created the project on your favorite IDE (or on the one that worked =), now what? =
 
 = Introduction =
 
@@ -7,32 +6,23 @@ You may have noticed that the gapt project is in fact a collection of many many 
 
 = Executing =
 
-Probably the first thing you want to do after compiling you project is run it and make some tests. The easiest way to do this, is to run the scripts in the source folder. There are two `bash` scripts in this folder that you should care about. You may first want to make them executable:
+Probably the first thing you want to do after compiling you project is run it and make some tests. The easiest way to do this, is to run the scripts in the source folder. There are two <code>bash</code> scripts in this folder that you should care about. You may first want to make them executable:
 
-{{{
-$ chmod +x cli.sh
-$ chmod +x gui.sh
-}}}
-
+<pre>$ chmod +x cli.sh
+$ chmod +x gui.sh</pre>
 What do each of these scripts do?
 
-  * `cli.sh`: This will start the CERes tools inside a scala iteractive shell.
-  * `gui.sh`: This will start ProofTool, an interface to visualize proofs.
+* <code>cli.sh</code>: This will start the CERes tools inside a scala iteractive shell.
+* <code>gui.sh</code>: This will start ProofTool, an interface to visualize proofs.
 
 If for any reason these scripts do not work, you can ask one of the other developers for help or create an issue here explaining what happened. But no need to worry, you won't have to wait for someone to fix the error to start playing around! The jars for these applications are created during compilation and it's just a matter of finding the directory where they are to execute them.
 
-The jar for the CERes tools is created inside the directory `cli/target` (you should use the one with dependencies) and you can execute it like this:
+The jar for the CERes tools is created inside the directory <code>cli/target</code> (you should use the one with dependencies) and you can execute it like this:
 
-{{{
-$ java -jar cli-XX-SNAPSHOT-jar-with-dependencies.jar
-}}}
+<pre>$ java -jar cli-XX-SNAPSHOT-jar-with-dependencies.jar</pre>
+The jar for ProofTool is created inside the directory <code>gui/prooftool/target</code> (also use the one with dependencies) and again you can execute it like this:
 
-The jar for ProofTool is created inside the directory `gui/prooftool/target` (also use the one with dependencies) and again you can execute it like this:
-
-{{{
-$ java -jar prooftool-XX-SNAPSHOT-jar-with-dependencies.jar
-}}}
-
+<pre>$ java -jar prooftool-XX-SNAPSHOT-jar-with-dependencies.jar</pre>
 If it is the case that none of these two methods work, please let someone know or create a new issue.
 
 For instructions on how to use these tools, please read the User's Manual (under development).

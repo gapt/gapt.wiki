@@ -1,83 +1,54 @@
-#summary How to compile and run GAPT from source
-#labels Featured,Phase-EndUserDoc,Phase-Deployment
+= How to compile and run GAPT from source =
 
 == Compiling and running GAPT from source ==
 
 In order to compile the system and get basic functionality, you will need the following software:
 
-  * Subversion (svn):
-{{{ 
-sudo apt-get install subversion 
-}}}
-  * SBT:
-{{{
-echo "deb http://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list
-sudo apt-get update && sudo apt-get install sbt 
-}}}
-  * Java JDK (>= 7):
-{{{ 
-sudo apt-get install java7-jdk 
-}}}
+<ul>
+<li><p>Subversion (svn):</p>
+<pre>sudo apt-get install subversion </pre></li>
+<li><p>SBT:</p>
+<pre>echo "deb http://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list
+sudo apt-get update &amp;&amp; sudo apt-get install sbt </pre></li>
+<li><p>Java JDK (&gt;= 7):</p>
+<pre>sudo apt-get install java7-jdk </pre></li></ul>
 
 Then you have to [http://code.google.com/p/gapt/source/checkout checkout the source code]:
 
-{{{ 
-svn co http://gapt.googlecode.com/svn/trunk/ gapt-read-only 
-}}}
-
+<pre>svn co http://gapt.googlecode.com/svn/trunk/ gapt-read-only </pre>
 or
- 
-{{{ 
-svn checkout https://gapt.googlecode.com/svn/trunk/ gapt --username your_username 
-}}}
 
+<pre>svn checkout https://gapt.googlecode.com/svn/trunk/ gapt --username your_username </pre>
 if you are a registered developer.
 
-Go to the source directory (`cd gapt-read-only` or `cd gapt`) and execute:
+Go to the source directory (<code>cd gapt-read-only</code> or <code>cd gapt</code>) and execute:
 
-{{{
-sbt assembly
-}}}
-
+<pre>sbt assembly</pre>
 This will take a while the first time. Once it is finished, you can execute GAPT by running:
 
-{{{
-./cli.sh
-}}}
+<pre>./cli.sh</pre>
 or
-{{{
-./gui.sh
-}}}
 
-The first script starts GAPT in an interactive scala shell. If you don't know how to use a scala shell, take a look in the user's manual inside the `doc` directory. There are some examples there you can follow to get used to the shell. By typing `help()` in this shell and then `enter` you will see a list of available functions of GAPT.
+<pre>./gui.sh</pre>
+The first script starts GAPT in an interactive scala shell. If you don't know how to use a scala shell, take a look in the user's manual inside the <code>doc</code> directory. There are some examples there you can follow to get used to the shell. By typing <code>help()</code> in this shell and then <code>enter</code> you will see a list of available functions of GAPT.
 
 The second script opens prooftool, an interface to visualize proofs.
 
-
 === Optional software ===
 
-  * prover9: resolution prover used in the cut-elimination and cut-introduction algorithms
-{{{
-sudo apt-get install prover9
-sudo apt-get install ladr4-apps
-}}}
-Note: Some repositories contain the version 200902a of these packages, but if you install version 200911a more proofs will be parsed.
-
-  * [http://www.verit-solver.org/ veriT]: used for the cut-introduction algorithm
-Note: For proof import into gapt to work, version 201410 (or later) is required.
-  * MiniSAT: used for the cut-introduction algorithm
-{{{
-sudo apt-get install minisat
-}}}
-  * [http://code.google.com/p/gapt/wiki/MaxSATSolvers MaxSAT]: used for the cut-introduction algorithm
-
+<ul>
+<li><p>prover9: resolution prover used in the cut-elimination and cut-introduction algorithms</p>
+<pre>sudo apt-get install prover9
+sudo apt-get install ladr4-apps</pre>
+<p>Note: Some repositories contain the version 200902a of these packages, but if you install version 200911a more proofs will be parsed.</p></li>
+<li>[http://www.verit-solver.org/ veriT]: used for the cut-introduction algorithm Note: For proof import into gapt to work, version 201410 (or later) is required.</li>
+<li><p>MiniSAT: used for the cut-introduction algorithm</p>
+<pre>sudo apt-get install minisat</pre></li>
+<li><p>[http://code.google.com/p/gapt/wiki/MaxSATSolvers MaxSAT]: used for the cut-introduction algorithm</p></li></ul>
 
 === MacOS X Specifics ===
 
 The built-in terminal application of MacOS X needs the following environment variable set
 
-{{{ 
-export JAVA_TOOL_OPTIONS='-Dfile.encoding=UTF-8'
-}}}
-
+<pre>export JAVA_TOOL_OPTIONS='-Dfile.encoding=UTF-8'</pre>
 in order to compile gapt.

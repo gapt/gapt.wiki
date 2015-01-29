@@ -1,11 +1,11 @@
-#summary Running the system
-#labels Phase-Implementation,Deprecated
+= Running the system =
+
 = Command Line Interface =
 
-The CLI is a scala interpreter shell where additional functions for loading and manipulating proofs are directly available. After [Installation], your maven repository should contain the directory ~/.m2/repository/at/logic/cli/1.0-SNAPSHOT with the cli-1.0-SNAPSHOT-jar-with-dependencies.jar file in it. You can start it wit the commandline `java -jar ~/.m2/repository/at/logic/cli/1.0-SNAPSHOT/cli-1.0-SNAPSHOT-jar-with-dependencies.jar`. Alternatively, there source directory contains the bash script cli.sh which searches the maven repository and the current path to start the most recent version.
+The CLI is a scala interpreter shell where additional functions for loading and manipulating proofs are directly available. After [[Installation]], your maven repository should contain the directory ~/.m2/repository/at/logic/cli/1.0-SNAPSHOT with the cli-1.0-SNAPSHOT-jar-with-dependencies.jar file in it. You can start it wit the commandline <code>java -jar ~/.m2/repository/at/logic/cli/1.0-SNAPSHOT/cli-1.0-SNAPSHOT-jar-with-dependencies.jar</code>. Alternatively, there source directory contains the bash script cli.sh which searches the maven repository and the current path to start the most recent version.
 
-After starting the CLI, enter `ceresHelp()` to see the commands available.
+After starting the CLI, enter <code>ceresHelp()</code> to see the commands available.
 
 = Prooftool =
 
-Prooftool is the graphical interface to the system. Its startup is similar to the CLI, but it is located in `~/.m2/repository/at/logic/prooftool/1.0-SNAPSHOT/prooftool-1.0-SNAPSHOT-jar-with-dependencies.jar`. The corresponding shell script is called gui.sh .
+Prooftool is the graphical interface to the system. Its startup is similar to the CLI, but it is located in <code>~/.m2/repository/at/logic/prooftool/1.0-SNAPSHOT/prooftool-1.0-SNAPSHOT-jar-with-dependencies.jar</code>. The corresponding shell script is called gui.sh .

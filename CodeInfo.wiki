@@ -1,11 +1,11 @@
-#summary Code-related information
-#labels Phase-DevGuide,Phase-Design
+= Code-related information =
 
 = Coding for GAPT =
 
 Understanding GAPT's code is not an easy task. Here's some information that might make things clearer.
 
-----
+
+-----
 
 == First-order logic (FOL) ==
 
@@ -15,58 +15,55 @@ The central definitions are in fol.scala in the syntax/language/fol project. The
 
 There are two ways to construct a term, one using a parser and one creating the objects by hand.
 
-==== Manually Constructing Terms  ====
+==== Manually Constructing Terms ====
 
-FOL is layered on HOL which itself is built upon Typed Lambda Calculus, so some of the classes you need are located in these packages. The imports 
+FOL is layered on HOL which itself is built upon Typed Lambda Calculus, so some of the classes you need are located in these packages. The imports
 
-{{{
-import at.logic.language.fol._
+```scala
+import at.logic.language.fol.*
 import at.logic.language.lambda.types.{->, To, Ti}
-import at.logic.language.hol.logicSymbols._
-}}}
-
+import at.logic.language.hol.logicSymbols.*
+```
 should make most of them available. Sometimes you want to check an expression for its type and you want to construct a descriptor for it. Variables of type o and i can be constructed via the Ti and To objects. To create more complex types, the at.logic.language.lambda.types.-> object needs to be imported (not to be confused with the method ->).
 
 Creating variables, constants and function applications requires a string or symbol to be passed.
 
 The following code constructs the term "x+1".
 
-{{{
+```scala
  val x :FOLTerm = FOLVar("x")
  val one : FOLTerm = FOLConst("1")
  val f : FOLTerm = Function("+", List(x, one))
-}}}
-
+```
 ==== Using the Parser ====
 
-There are different parsers for languages defined, most important are those for FOL and HOL which are contained in the parsers/simple_parsing project. To create a FOLParser you can define a 
+There are different parsers for languages defined, most important are those for FOL and HOL which are contained in the parsers/simple_parsing project. To create a FOLParser you can define a
 
-{{{
-class MyParser(input: String) extends at.logic.parsing.readers.StringReader(input) with at.logic.parsing.language.simple.SimpleFOLParser` 
-}}}
-
+```scala
+class MyParser(input: String) extends at.logic.parsing.readers.StringReader(input) with at.logic.parsing.language.simple.SimpleFOLParser`
+```
 and parse a string by creating a new instance. Since the parser may return terms or formulas, you have to cast this to the correct type:
 
-{{{
-(new MyParser("P(a,f(x))")).getTerm().asInstanceOf[at.logic.language.fol.FOLFormula]`
-}}}
+```scala
+(new MyParser("P(a,f(x))")).getTerm().asInstanceOf[```
+```
 
-You can also look at the source code of the parse function in `source/cli/src/main/scala/cli/GAPScalaInteractiveShellLibrary.scala` of the CLI project.
+You can also look at the source code of the parse function in source/cli/src/main/scala/cli/GAPScalaInteractiveShellLibrary.scala` of the CLI project.
 
 ----
 
 == Implicit factories ==
 
 The system was designed in order to support any language that can be described by typed lambda calculus. Two implementations are given:
-  * Higher Order Logic
-  * First Order Logic
+* Higher Order Logic
+* First Order Logic
 
 In order to be able to control the programming language objects generated in each language a technical tool using implicit parameters is used. The tool combines these parameters in factory methods that generate the Typed Lambda Calculus terms. The result is that Typed Lambda Calculus (TLC) terms can only be generated using these factories. Other languages based on Typed Lambda Calculus, such as First Order Logic, are redefining the generated term in the factories to suit their needs. An example is the following. Suppose we want to add the trait Formula to the generated objects such that it will determine if the type of a term is boolean. We define implicit factories for First Order Logic that will do this distinction and the system will make sure that they will always be picked up.
 
-===Technical Information===
+=== Technical Information ===
 
 The creation of the basic elements of TLC is done using factories via the apply method. For example, the factory for TLC vars is:
-{{{
+```scala
 class Var[+A <: Lambda](val name: SymbolA, val exptype: TA ) extends LambdaExpression[A]
 object Var {
         def apply[A <: Lambda](name: SymbolA, exptype: TA)(implicit factory: VarFactory[A]) = factory.create(name, exptype)
@@ -77,10 +74,10 @@ trait VarFactory[A <: Lambda] {
 implicit object LambdaVarFactory extends VarFactory[Lambda] {
         def create (name: SymbolA, exptype: TA) = new Var[Lambda](name, exptype)
 }
-}}}
+```
 
 In order to support Higher Order Logic Variables (and Constants) we need only to define:
-{{{
+```scala
 implicit object HOLVarFactory extends VarFactory[HOL] {
         def create (name: SymbolA, exptype: TA) = name match {
             case a: ConstantSymbolA => 
@@ -91,40 +88,38 @@ implicit object HOLVarFactory extends VarFactory[HOL] {
                 else new Var[HOL](a, exptype)
         }
     }
-}}}
+```
+
 where the symbols tells us if the name denotes a variables of constants.
 
 
-===Technical Complexities===
+=== Technical Complexities ===
 
 For the developer of general algorithms that should take into account the different languages (such as Beta Reduction on TLC) the following things should be considered.
   * An implicit argument must be passed every time a method that requires type parameters is going to call a method that expects the implicit argument (this looks like a shortcoming of Scala which might be solved in the future). For example the following method computes a new fresh variable:
-{{{
-object freshVar {
+```scala
+  object freshVar {
         def apply[A <: Lambda](exptype: TA, disallowedVariables: List[Var[A]])(implicit factory: VarFactory[A]) :Var[A]
-}
-}}}
+  }
+```
 
   * Due to the type erasure of type parameters in the Java Virtual Machine, Runtime information about the type parameters is deleted. As the implicit factories are based on inferring the correct type given the sub terms, this information should be supplied and this should be done via casting. For example:
-{{{
-private def substitute(exp: LambdaExpression[A])(implicit factory1: AbsFactory[A], factory2: AppFactory[A]):LambdaExpression[A] = exp match {
+```scala
+  private def substitute(exp: LambdaExpression[A])(implicit factory1: AbsFactory[A], factory2: AppFactory[A]):LambdaExpression[A] = exp match {
      case App(m,n) => App(substitute(m.asInstanceOf[LambdaExpression[A]]), substitute(n.asInstanceOf[LambdaExpression[A]]))
-}
-}}}
-
-----
+  }
+```
+-----
 
 == Efficient parsing ==
 
 Efficiency is not a crucial concern for GAPT. Although Scala's basic parsing combinators are inherently slow, using them should not be an issue for GAPT. However, if it ever becomes problematic, they can be easily replaced with packrat parsing.
 
 Three things have to be done to replace a combinator parser by a packrat parser:
- * replace "def" with "lazy val"
- * extends xxxParsers with PackratParsers (i.e. make the parsers-class/object mix-in from PackratParsers)
- * replace "Parser[T]" with "PackratParser[T]" 
+* replace "def" with "lazy val"
+* extends xxxParsers with PackratParsers (i.e. make the parsers-class/object mix-in from PackratParsers)
+* replace "Parser[[LambdaExpression[A]]|T]]))" with "PackratParser[T]"
 
 A complete example of conversion can be found here : https://github.com/newca12/MELIA/compare/master...packrat
 
-The only major drawback with packrat parsing is that it requires O(n) space for memoization. But this could be solved:
- * Theory here : http://www.ialab.cs.tsukuba.ac.jp/~mizusima/publications/paste513-mizushima.pdf
- * A Java implementation here : https://github.com/kmizu/yapp
+The only major drawback with packrat parsing is that it requires O(n) space for memoization. But this could be solved: - Theory here : http://www.ialab.cs.tsukuba.ac.jp/~mizusima/publications/paste513-mizushima.pdf - A Java implementation here : https://github.com/kmizu/yapp
