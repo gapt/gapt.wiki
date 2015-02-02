@@ -5,23 +5,19 @@
 In order to compile the system and get basic functionality, you will need the following software:
 
 <ul>
-<li><p>Subversion (svn):</p>
-<pre>sudo apt-get install subversion </pre></li>
+<li><p>Git:</p>
+<pre>sudo apt-get install git </pre></li>
 <li><p>SBT:</p>
 <pre>echo "deb http://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list
 sudo apt-get update &amp;&amp; sudo apt-get install sbt </pre></li>
 <li><p>Java JDK (&gt;= 7):</p>
 <pre>sudo apt-get install java7-jdk </pre></li></ul>
 
-Then you have to [http://code.google.com/p/gapt/source/checkout checkout the source code]:
+Then you have to clone the git repository:
 
-<pre>svn co http://gapt.googlecode.com/svn/trunk/ gapt-read-only </pre>
-or
+<pre>git clone https://github.com/gapt/gapt.git</pre>
 
-<pre>svn checkout https://gapt.googlecode.com/svn/trunk/ gapt --username your_username </pre>
-if you are a registered developer.
-
-Go to the source directory (<code>cd gapt-read-only</code> or <code>cd gapt</code>) and execute:
+Go to the source directory (<code>cd gapt</code>) and execute:
 
 <pre>sbt assembly</pre>
 This will take a while the first time. Once it is finished, you can execute GAPT by running:
