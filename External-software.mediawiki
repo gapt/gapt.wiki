@@ -1,5 +1,7 @@
 = Required for running gapt =
 
+For running gapt it is enough to have a recent Java Runtime Environment.
+
 = Required for building gapt =
 
 <ul>
