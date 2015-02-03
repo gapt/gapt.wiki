@@ -1,0 +1,107 @@
+= Logics in GAPT =
+
+The main aim of GAPT is to provide a framework for the implementation of proof-theoretic algorithms, i.e. algorithms that transform formal proofs/formulas into other formal proofs/formulas. Standard examples for such algorithms from the logical and proof-theoretic literature are cut-elimination and the extraction of Herbrand disjunctions.
+
+An important aspect of formal logic is that there exist different languages in which formulas and proofs can be phrased: e.g. there are first-order logic, higher-order logic, and first-order arithmetic.
+
+One of the design aims of GAPT is to allow developers wanting to implement algorithms/data structures only for one particular language, e.g. first-order logic, to do so without having to care about the presence of other languages in GAPT.
+
+On the other hand, we want to exploit the fact that many logical languages can be considered as sub-languages of one another, and often an algorithm that works on a fundamental language (e.g. substitution on lambda-terms) already '''is''' an algorithm which does the same thing on a less fundamental language (e.g. substitution on first-order terms). We want to allow reuse of code in this scenario to avoid code duplication.
+
+A central design choice was to take as the fundamental language the '''typed lambda calculus''' (package at.logic.language.lambda). Every other language is implemented on top of typed lambda calculus. Every language implemented in this way needs to provide at least the following:
+
+# A trait named XXXExpression extending LambdaExpression that represents the set of expressions of this language.
+# An implementation of FactoryA which is responsible for the creation of the expressions of this language.
+# Classes extending the base constructors for LambdaExpression: Var, Const, App, Abs (representing the variables, constants, applications, and abstractions of typed lambda calculus respectively).
+
+Furthermore, traits may be provided to distinguish particular subsets of expressions (e.g. formulas) from arbitrary expressions.
+
+== Implementing HOL via lambda calculus ==
+
+As a concrete example, we discuss the implementation of '''higher-order logic''' on top of typed lambda calculus. In theory, higher-order logic is typed lambda calculus with two distinguished types i (individuals) and o (booleans) and some distinguished logical constants "and", "or", etc. Formulas are defined as expressions of type o. This leads to the following implementation (package at.logic.language.hol):
+
+# There is a trait HOLExpression extending LambdaExpressions. The trait carries an the object HOLFactory (see 2) and provides default implementations for some fundamental methods.
+# The object HOLFactory is responsible for calling the appropriate constructors of Var, Const, Abs, and App. In addition, it makes sure that such HOLExpressions which are of type o are outfitted with the "HOLFormula" trait, making the logical type "o" visible on the level of the Scala type system. Finally, the factory provides a method mapping known symbols (i.e. names) of logical connectives to the HOLExpressions representing the logical connectives.
+# Classes HOLVar, HOLConst, HOLApp, HOLAbs are defined. Here, we do not need any additional implementation, but just fix the Scala-types of the objects (i.e. while in lambda calculus, an App consists of two LambdaExpressions, in HOL, a HOLApp consists of two HOLExpressions). Furthermore, objects constructing the fundamental logical connectives such as conjunction (object And), universal quantification (object AllQ) etc. are defined to provide the public interface of the higher-order language.
+
+This implementation of higher-order logic now allows to have a single implementation of the ``substitution algorithm'':
+
+* In the typed lambda calculus, the substitution algorithm replaces all occurrences of a variable by a lambda term of the same type. This algorithm is implemented in at.logic.language.lambda.Substitution.
+* In higher-order logic, the substitution algorithm replaces all occurrences of a variable by a higher-order expression of the same type. This is implemented in at.logic.language.hol by calling the substitution algorithm of the typed lambda calculus and casting the output from LambdaExpression to HOLExpression. Additionally, we know that applying a substitution to a formula yields a formula - this is implemented as well by casting.
+
+== Available Languages ==
+
+The logical languages available in GAPT are implemented in the package at.logic.syntax.language. We give here a short high-level description of the implemented languages.
+
+* The most basic language is the '''typed lambda calculus''', providing variables, constants, application and abstraction.
+* On top of the typed lambda calculus, we have '''higher order logic''', adding two distinguished types i (individuals) and o (booleans), as well as the logical connectives.
+* On top of higher-order logic, we have '''first order logic''', which is higher-order logic restricted to formulas containing only constants and variables of restricted types (e.g. no variables of type i -> i, no constants of type (i -> i) -> i). First-order logic distinguishes terms from arbitrary expressions. This provides the notion of first-order logic known from logic textbooks (hiding its implementation on top of higher-order logic/lambda calculus).
+* On top of higher-order logic, we have '''schematic logic''', which can be seen as a version of higher-order arithmetic: it distinguishes a type Tindex intended to represent the integers, as well as constants for 0 and successor as in e.g. Peano Arithmetic.
+
+== An example ==
+
+As an example, we show how to create the first-order atomic formula
+
+R(x, f(x)).
+
+We will first create the formula using the first-order language in GAPT. We contrast this by showing how to create the same formula using the (more general) higher-order language. We show how to apply a substitution in both languages; internally, the substitution algorithm being applied is the same in both cases. We finally observe that, even though the formulas have different Scala types, they are considered equal in the system.
+
+<pre>
+// Create the formula and apply the substitution in FOL
+
+scala> import at.logic.language.fol.{FOLVar, FOLConst, Function => FOLFunction, Atom => FOLAtom, Substitution => FOLSubstitution}
+
+scala> val x = FOLVar("x")
+
+scala> val fx = FOLFunction("f", x::Nil)
+
+scala> val fol_Rxfx = FOLAtom("R", x::fx::Nil)
+fol_Rxfx: at.logic.language.fol.FOLFormula = R(x, f(x))
+
+scala> val c = FOLConst("c")
+
+scala> val fc = FOLFunction("f", c::Nil)
+
+scala> val folsub = FOLSubstitution( x, fc )
+
+scala> val folres = folsub( fol_Rxfx )
+folres: at.logic.language.fol.FOLFormula = R(f(c), f(f(c)))
+
+// Create the same formula and substitution in HOL
+
+scala> import at.logic.language.hol.{HOLVar, HOLConst, Function => HOLFunction, Atom => HOLAtom, Substitution => HOLSubstitution}
+
+scala> val x = HOLVar("x", Ti)
+
+scala> val f = HOLConst("f", Ti -> Ti)
+
+scala> val fx = HOLFunction(f, x::Nil)
+
+scala> val R = HOLConst("R", Ti -> (Ti -> To) )
+
+scala> val hol_Rxfx = HOLAtom(R, x::fx::Nil)
+hol_Rxfx: at.logic.language.hol.HOLFormula = R:(ι->(ι->ο))(x:ι, f:(ι->ι)(x:ι):ι): o
+
+scala> val c = HOLConst("c", Ti)
+
+scala> val fc = HOLFunction(f, c::Nil)
+
+scala> val holsub = HOLSubstitution( x, fc )
+
+scala> val holres = holsub( hol_Rxfx )
+holres: at.logic.language.hol.HOLFormula = R:(ι->(ι->ο))(f:(ι->ι)(c:ι):ι, f:(ι->ι)(f:(ι->ι)(c:ι):ι):ι): o
+
+// The result in FOL is the same as the result in HOL
+
+scala> holres == folres
+res22: Boolean = true
+</pre>
+
+== Caveats ==
+
+The way different languages are implemented in GAPT has several advantages, but also some disadvantes, compared to other methods.
+
+* It avoids code duplication since code from the more fundamental languages can be easily lifted to the languages which are built on top.
+* It allows to express some properties of algorithms in Scala's type system, e.g. that application of substitution to a Formula yields a Formula.
+* Switching of layers is possible in principle, but is not automatic. E.g. if a user creates a HOLExpression that actually fulfills the constraints of FOLExpression (i.e. it contains no "properly higher order" material), its type (in Scala) is still HOLExpression. To obtain a copy of the object as a FOLExpression, the object has to be re-created - for the concrete case of getting a FOLExpression from a HOLExpression, the appropriate algorithm is implemented in at.logic.algorithms.fol.hol2fol.
+* When implementing an algorithm for a basic language (e.g. substitution in the lambda calculus) that is intended to be used by a higher language (e.g. substitution in higher order logic), one wants to keep the correct Scala types (e.g. the lambda calculus substitution should produce a HOLExpression when given a HOLExpression). This usually (i.e. when using syntactic material supplied to the algorithm) happens automatically thanks to the use of the factory. Sometimes, though, an algorithm may introduce new syntactic material, and it may not always be obvious from which language to take that material. There does not seem to be a general way to solve this problem in our context, although we have been able to treat all particular cases so far.
