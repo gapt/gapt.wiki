@@ -1,6 +1,4 @@
-= How to compile and run GAPT from source =
-
-== Compiling and running GAPT from source ==
+= Compiling and running GAPT from source =
 
 In order to compile the system and get basic functionality, you will need the following software:
 
