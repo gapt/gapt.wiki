@@ -1,4 +1,4 @@
-= Development environments =
+= Development environment =
 
 == SBT ==
 
