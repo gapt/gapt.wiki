@@ -6,3 +6,6 @@ This wiki covers the following topics:
 * [[Coding conventions]]
 * [[Logging]]
 * [[Logics in GAPT]]
+
+GAPT used to be developed on google code in a subversion repository. The following page linked to belows servers as a reference for the translation of subversion revisions to git hashes:
+* [[svn revision git sha correspondence]]
