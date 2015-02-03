@@ -3,4 +3,5 @@ Welcome to the gapt developer wiki! These pages contain information relevant to 
 This wiki covers the following topics:
 * [[Compiling and running from source]]
 * [[Development environment]]
+* [[Coding conventions]]
 * [[Logics in GAPT]]
