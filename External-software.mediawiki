@@ -25,4 +25,60 @@ sudo apt-get install ladr4-apps</pre>
 <p>Note: For proof import into gapt to work, version 201410 (or later) is required.</p></li>
 <li><p>MiniSAT: used for the cut-introduction algorithm</p>
 <pre>sudo apt-get install minisat</pre></li>
-<li><p>[http://code.google.com/p/gapt/wiki/MaxSATSolvers MaxSAT]: used for the cut-introduction algorithm</p></li></ul>
+<li>
+The implementation of the TreeGrammarDecomposition algorithm for cut-introduction makes use of MaxSAT Solvers. Since there are plenty of them available an Interface for calling them with shell command has been implemented. Below you can see where to download the supported versions.
+<table>
+  <tr><td>
+'''Solver'''
+</td><td>
+'''Version/Commit'''
+</td><td>
+'''Link to binary'''
+</td><td>
+'''Notes'''
+</td><td>
+'''Name of bin in PATH'''
+</td></tr>
+  <tr><td>
+QMaxSAT
+</td><td>
+qmaxsat 14.04
+</td><td>
+[https://sites.google.com/site/qmaxsat/maxsat2014-1/qmaxsat14.04auto-glucose3_static qmaxsat14.04]
+</td><td></td><td>
+qmaxsat
+</td></tr>
+  <tr><td>
+ToySAT
+</td><td>
+d28e3efc3c41cedb196b44cd6740f79f769ffd70
+</td><td>
+[https://github.com/msakai/toysolver toysat]
+</td><td>
+Follow installation steps on github
+</td><td>
+toysat
+</td></tr>
+  <tr><td>
+ToySolver
+</td><td>
+d28e3efc3c41cedb196b44cd6740f79f769ffd70
+</td><td>
+[https://github.com/msakai/toysolver toysolver]
+</td><td>
+Follow installation steps on github
+</td><td>
+toysolver
+</td></tr>
+  <tr><td>
+MiniMaxSAT
+</td><td>
+minimaxsat1.0
+</td><td>
+[https://github.com/izquierdo/tesis_postgrado/tree/master/src/MiniMaxSat minimaxsat1.0]
+</td><td></td><td>
+minimaxsat
+</td></tr>
+</table>
+
+</li></ul>
