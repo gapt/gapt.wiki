@@ -4,4 +4,5 @@ This wiki covers the following topics:
 * [[Compiling and running from source]]
 * [[Development environment]]
 * [[Coding conventions]]
+* [[Logging]]
 * [[Logics in GAPT]]
