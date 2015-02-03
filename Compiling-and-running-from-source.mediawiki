@@ -1,17 +1,8 @@
 = Compiling and running GAPT from source =
 
-In order to compile the system and get basic functionality, you will need the following software:
+In order to compile gapt from source, you will need the following software: git, sbt and Java JDK (&gt;= 7). If you do not have these on your system yet, see [[External software]] for how to install them.
 
-<ul>
-<li><p>Git:</p>
-<pre>sudo apt-get install git </pre></li>
-<li><p>SBT:</p>
-<pre>echo "deb http://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list
-sudo apt-get update &amp;&amp; sudo apt-get install sbt </pre></li>
-<li><p>Java JDK (&gt;= 7):</p>
-<pre>sudo apt-get install java7-jdk </pre></li></ul>
-
-Then you have to clone the git repository:
+The first step is to clone the github-repository:
 
 <pre>git clone https://github.com/gapt/gapt.git</pre>
 
@@ -27,18 +18,6 @@ or
 The first script starts GAPT in an interactive scala shell. If you don't know how to use a scala shell, take a look in the user's manual inside the <code>doc</code> directory. There are some examples there you can follow to get used to the shell. By typing <code>help()</code> in this shell and then <code>enter</code> you will see a list of available functions of GAPT.
 
 The second script opens prooftool, an interface to visualize proofs.
-
-=== Optional software ===
-
-<ul>
-<li><p>prover9: resolution prover used in the cut-elimination and cut-introduction algorithms</p>
-<pre>sudo apt-get install prover9
-sudo apt-get install ladr4-apps</pre>
-<p>Note: Some repositories contain the version 200902a of these packages, but if you install version 200911a more proofs will be parsed.</p></li>
-<li>[http://www.verit-solver.org/ veriT]: used for the cut-introduction algorithm Note: For proof import into gapt to work, version 201410 (or later) is required.</li>
-<li><p>MiniSAT: used for the cut-introduction algorithm</p>
-<pre>sudo apt-get install minisat</pre></li>
-<li><p>[http://code.google.com/p/gapt/wiki/MaxSATSolvers MaxSAT]: used for the cut-introduction algorithm</p></li></ul>
 
 === MacOS X Specifics ===
 
