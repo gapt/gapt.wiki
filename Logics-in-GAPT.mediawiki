@@ -1,3 +1,5 @@
+= Introduction =
+
 The main aim of GAPT is to provide a framework for the implementation of proof-theoretic algorithms, i.e. algorithms that transform formal proofs/formulas into other formal proofs/formulas. Standard examples for such algorithms from the logical and proof-theoretic literature are cut-elimination and the extraction of Herbrand disjunctions.
 
 An important aspect of formal logic is that there exist different languages in which formulas and proofs can be phrased: e.g. there are first-order logic, higher-order logic, and first-order arithmetic.
