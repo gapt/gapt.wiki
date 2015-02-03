@@ -1,5 +1,0 @@
-The Amadeus workshop on Proof Compression took place on 29-31/5 and contained the following GAPT-related presentations:
-
-''Tomer Libal'' - '''GAPT + Scala: Design Considerations and Examples''' (60 minutes) [http://www.logic.at/staff/shaolin/talks/amadeus_slides.pdf slides]
-
-* '''Abstract''': GAPT is a framework intended, on the one hand, to allow an easy and intuitive programming of proof theoretical algorithms and applications and on the other hand to be as general and flexible as possible, in order to be able to target the widest range of languages and calculi. To meet these two requirements, we have decided to program GAPT in the Scala programming language. In the following talk I will present some core design decisions and several examples of GAPT-applications using these dual-paradigms.
