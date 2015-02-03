@@ -1,6 +1,4 @@
-= Logging =
-
-Do not commit println-statements to the master branch. For debugging and warning messages that you want to keep, instead use the logging mechanisms as described below. In order to log you must mix a class with the trait at.logic.utils.logging.Logger. The logging options (in descending order of logging level) are as follows:
+Please do not commit println-statements to the master branch. For debugging and warning messages that you want to keep, instead use the logging mechanisms as described below. In order to log you must mix a class with the trait at.logic.utils.logging.Logger. The logging options (in descending order of logging level) are as follows:
 <pre>
 def error(msg: => String)
 def error(msg: => String, e:Throwable)
