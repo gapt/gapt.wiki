@@ -8,6 +8,7 @@ This wiki covers the following topics:
 * [[Logging]]
 * [[Logics in GAPT]]
 * [[Automatic builds]]
+* [[Parsing]]
 
 GAPT used to be developed on google code in a subversion repository. The page linked to below servers as a reference for the translation of subversion revisions to git hashes:
 * [[svn revision git sha correspondence]]
