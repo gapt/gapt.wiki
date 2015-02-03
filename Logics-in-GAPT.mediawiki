@@ -1,5 +1,3 @@
-= Logics in GAPT =
-
 The main aim of GAPT is to provide a framework for the implementation of proof-theoretic algorithms, i.e. algorithms that transform formal proofs/formulas into other formal proofs/formulas. Standard examples for such algorithms from the logical and proof-theoretic literature are cut-elimination and the extraction of Herbrand disjunctions.
 
 An important aspect of formal logic is that there exist different languages in which formulas and proofs can be phrased: e.g. there are first-order logic, higher-order logic, and first-order arithmetic.
@@ -16,7 +14,7 @@ A central design choice was to take as the fundamental language the '''typed lam
 
 Furthermore, traits may be provided to distinguish particular subsets of expressions (e.g. formulas) from arbitrary expressions.
 
-== Implementing HOL via lambda calculus ==
+= Implementing HOL via lambda calculus =
 
 As a concrete example, we discuss the implementation of '''higher-order logic''' on top of typed lambda calculus. In theory, higher-order logic is typed lambda calculus with two distinguished types i (individuals) and o (booleans) and some distinguished logical constants "and", "or", etc. Formulas are defined as expressions of type o. This leads to the following implementation (package at.logic.language.hol):
 
@@ -29,7 +27,7 @@ This implementation of higher-order logic now allows to have a single implementa
 * In the typed lambda calculus, the substitution algorithm replaces all occurrences of a variable by a lambda term of the same type. This algorithm is implemented in at.logic.language.lambda.Substitution.
 * In higher-order logic, the substitution algorithm replaces all occurrences of a variable by a higher-order expression of the same type. This is implemented in at.logic.language.hol by calling the substitution algorithm of the typed lambda calculus and casting the output from LambdaExpression to HOLExpression. Additionally, we know that applying a substitution to a formula yields a formula - this is implemented as well by casting.
 
-== Available Languages ==
+= Available Languages =
 
 The logical languages available in GAPT are implemented in the package at.logic.syntax.language. We give here a short high-level description of the implemented languages.
 
@@ -38,7 +36,7 @@ The logical languages available in GAPT are implemented in the package at.logic.
 * On top of higher-order logic, we have '''first order logic''', which is higher-order logic restricted to formulas containing only constants and variables of restricted types (e.g. no variables of type i -> i, no constants of type (i -> i) -> i). First-order logic distinguishes terms from arbitrary expressions. This provides the notion of first-order logic known from logic textbooks (hiding its implementation on top of higher-order logic/lambda calculus).
 * On top of higher-order logic, we have '''schematic logic''', which can be seen as a version of higher-order arithmetic: it distinguishes a type Tindex intended to represent the integers, as well as constants for 0 and successor as in e.g. Peano Arithmetic.
 
-== An example ==
+= An example =
 
 As an example, we show how to create the first-order atomic formula
 
@@ -97,7 +95,7 @@ scala> holres == folres
 res22: Boolean = true
 </pre>
 
-== Caveats ==
+= Caveats =
 
 The way different languages are implemented in GAPT has several advantages, but also some disadvantes, compared to other methods.
 
