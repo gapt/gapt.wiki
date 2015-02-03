@@ -19,7 +19,8 @@ sudo apt-get update &amp;&amp; sudo apt-get install sbt </pre></li>
 <pre>sudo apt-get install prover9
 sudo apt-get install ladr4-apps</pre>
 <p>Note: Some repositories contain the version 200902a of these packages, but if you install version 200911a more proofs will be parsed.</p></li>
-<li>[http://www.verit-solver.org/ veriT]: used for the cut-introduction algorithm Note: For proof import into gapt to work, version 201410 (or later) is required.</li>
+<li>[http://www.verit-solver.org/ veriT]: used for the cut-introduction algorithm
+<p>Note: For proof import into gapt to work, version 201410 (or later) is required.</p></li>
 <li><p>MiniSAT: used for the cut-introduction algorithm</p>
 <pre>sudo apt-get install minisat</pre></li>
 <li><p>[http://code.google.com/p/gapt/wiki/MaxSATSolvers MaxSAT]: used for the cut-introduction algorithm</p></li></ul>
