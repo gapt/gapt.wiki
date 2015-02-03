@@ -1,4 +1,5 @@
 Welcome to the gapt developer wiki! These pages contain information relevant to the development of the gapt-system. If you are interested in how to use gapt, please have a look at the user manual which is included in the releases. The latest release can be found at the [http://www.logic.at/gapt/ gapt website].
 
 This wiki covers the following topics:
+* [[Compiling and running from source]]
 * [[Logics in Gapt]]
