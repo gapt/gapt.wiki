@@ -34,15 +34,15 @@ The following example log4j.xml file (a) logs all output (i.e. "trace" level and
     </layout>
   </appender>
 
-  <root>
-    <priority value ="trace" />
-    <appender-ref ref="console" />
-  </root>
-  
   <logger name="at.logic.transformations.skolemization.skolemize$">
     <level value="trace" />
     <appender-ref ref="skolemFile"/>
   </logger>
+
+  <root>
+    <priority value ="trace" />
+    <appender-ref ref="console" />
+  </root>  
 
 </log4j:configuration>
 </pre>
