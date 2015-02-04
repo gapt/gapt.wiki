@@ -12,12 +12,17 @@ For running gapt it is enough to have a recent Java Runtime Environment.
 sudo apt-get update &amp;&amp; sudo apt-get install sbt </pre></li>
 <li><p>Java JDK (&gt;= 7):</p>
 <pre>sudo apt-get install java7-jdk </pre></li>
+<li>latexmk : only required for building the documentation</li>
 </ul>
+
+= Recommended for building gapt =
+
+* GraphViz : for creating diagrams in the documentation
 
 = Recommended for running gapt =
 
 <ul>
-<li><p>prover9: resolution prover used in the cut-elimination and cut-introduction algorithms</p>
+<li><p>[http://www.cs.unm.edu/~mccune/mace4/download/ prover9]: resolution prover used in the cut-elimination and cut-introduction algorithms</p>
 <pre>sudo apt-get install prover9
 sudo apt-get install ladr4-apps</pre>
 <p>Note: Some repositories contain the version 200902a of these packages, but if you install version 200911a more proofs will be parsed.</p></li>
