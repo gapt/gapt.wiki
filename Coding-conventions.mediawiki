@@ -12,7 +12,7 @@ Examples:
 
 = Code formatting and naming conventions =
 
-For automated code formatting we use [http://mdr.github.io/scalariform/ scalariform] via the [https://github.com/sbt/sbt-scalariform sbt-scalariform] plugin. To reformat the code run <code>sbt scalariformFormat</code>. Please only commit correctly formatted code.
+For automated code formatting we use [http://mdr.github.io/scalariform/ scalariform] via the [https://github.com/sbt/sbt-scalariform sbt-scalariform] plugin. To reformat the code run <code>sbt format</code>. Please only commit correctly formatted code.
 
 Please adhere to the following naming conventions:
 * Names of classes, traits and objects must start with capital letter and be meaningful.
