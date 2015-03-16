@@ -9,7 +9,7 @@ For running gapt it is enough to have a recent Java Runtime Environment.
 <pre>sudo apt-get install git </pre></li>
 <li><p>SBT:</p>
 <pre>echo "deb http://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list
-sudo apt-get update &amp;&amp; sudo apt-get install sbt </pre></li>
+sudo apt-get update && sudo apt-get install sbt </pre></li>
 <li><p>Java JDK (&gt;= 7):</p>
 <pre>sudo apt-get install java7-jdk </pre></li>
 <li>latexmk : only required for building the documentation</li>
