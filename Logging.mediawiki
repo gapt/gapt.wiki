@@ -10,7 +10,7 @@ def trace(msg: => String)
 </pre>
 We use slfj in order not to commit to any specific logging mechanism. The current default is to use log4j.
 
-To enable logging output using log4j, a log4j.xml configuration file must be added into the classpath. For example, to use logging with the cli.sh script, put a log4j.xml file in the same directory from which you run cli.sh. To use logging when running tests (i.e. using "sbt test"), the log4j.xml file must be put in gapt/src/test/resources.
+If you want to customize logging with the cli.sh script, put a log4j.xml file in the same directory from which you run cli.sh.  For customizing logging in tests, put a log4j.xml file in `src/test/resources`.
 
 The following example log4j.xml file (a) logs all output (i.e. "trace" level and above, from all loggers) to the standard output ("console" appender), and (b) logs all output from the "at.logic.transformations.skolemization.skolemize" object (note the "$" at the end of the name!) to the file "/tmp/log-skolemize.txt" (i.e. using the "skolemFile" appender).
 
