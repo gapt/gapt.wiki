@@ -6,7 +6,7 @@ This wiki covers the following topics:
 * [[Development environment]]
 * [[Coding conventions]]
 * [[Logging]]
-* [[Logics in GAPT]]
+* [[Term and formula representation]]
 * [[Automatic builds]]
 * [[Parsing]]
 
