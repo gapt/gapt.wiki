@@ -1,5 +1,5 @@
-We are using [http://jenkins-ci.org/ Jenkins] on compile.logic.at for automatic builds. There is an ubuntu package for Jenkins. It is setup as a deamon on compile, which is reachable at http://compile:8080 if you are in the network of the institute.
+We are using [http://jenkins-ci.org/ Jenkins] on http://compile.logic.tuwien.ac.at for automatic builds.
 
 Every new revision of the master branch is built and tested automatically (using <code>sbt test</code>). In case the build (or a test) fails, a message is sent to the gapt google group to alert everybody that there is a problem which needs to be fixed urgently.
 
-In addition we run weekly regression tests on a large amount of input data. These take several hours to complete and it is not expected that all test cases work. However, if a test case that used to work at the previous run of regression tests fails in the current run, a mail is sent to the gapt google group.
+In addition we run weekly regression tests on a large amount of input data. These take several days to complete and it is not expected that all test cases work. However, if a test case that used to work at the previous run of regression tests fails in the current run, a mail is sent to the gapt google group.
