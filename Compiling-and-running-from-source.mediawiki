@@ -6,16 +6,8 @@ The first step is to clone the github-repository:
 
 Go to the source directory (<code>cd gapt</code>) and execute:
 
-<pre>sbt assembly</pre>
-This will take a while the first time. Once it is finished, you can execute GAPT by running:
-
-<pre>./cli.sh</pre>
-or
-
-<pre>./gui.sh</pre>
-The first script starts GAPT in an interactive scala shell. If you don't know how to use a scala shell, take a look in the user's manual inside the <code>doc</code> directory. There are some examples there you can follow to get used to the shell. By typing <code>help</code> in this shell and then <code>enter</code> you will see a list of available functions of GAPT.
-
-The second script opens prooftool, an interface to visualize proofs.
+<pre>sbt console</pre>
+This will take a while the first time. Once it is finished, you are in the GAPT shell.  Take a look in the user's manual inside the <code>doc</code> directory. There are some examples there you can follow to get used to the shell.
 
 === MacOS X Specifics ===
 
