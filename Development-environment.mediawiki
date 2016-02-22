@@ -8,7 +8,7 @@ gapt is built using SBT. Run <code>sbt</code> in the root directory of the gapt 
 * <code>compile</code>: just compile the non-test code.
 * <code>format</code>: reformat source code using scalariform.
 * <code>assembly</code>: produce a jar with all dependencies included.
-* <code>doc</code>: generate the scaladoc API documentation.
+* <code>unidoc</code>: generate the scaladoc API documentation.
 
 = GIT =
 
