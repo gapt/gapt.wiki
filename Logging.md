@@ -1,6 +1,6 @@
 Please do not commit `println`-statements to the master branch. For debugging and warning messages that you want to keep, instead use the logging mechanisms as described below. In order to log you must mix a class with the trait [`Logger`](https://logic.at/gapt/api/#at.logic.gapt.utils.logging.Logger).
 
-If you want to customize logging with the `gapt.sh` script, put a logback.xml file in the same directory from which you run cli.sh.  The configuration format is described in the [logback user manual](http://logback.qos.ch/manual/configuration.html).
+If you want to customize logging, copy the `logback.xml` file to `core/src/main/resources/logback-test.xml`, this file overrides the default configuration and the is also ignored by git so you cannot commit it accidentally.  (If you want to customize logging with the `gapt.sh` script, put a logback.xml file in the same directory from which you run `gapt.sh`.)  The configuration format is described in the [logback user manual](http://logback.qos.ch/manual/configuration.html).
 
 The following example `logback.xml` file (a) logs all output (i.e. `trace` level and above, from all loggers) to the standard output, and (b) logs all output from the `at.logic.gapt.provers.escargot.impl.EscargotState` object file `escargot.txt`.
 ```
