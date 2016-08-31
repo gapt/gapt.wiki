@@ -2,6 +2,7 @@
 
 gapt is built using SBT. Run <code>sbt</code> in the root directory of the gapt project to start the SBT shell. Useful commands in the SBT shell include:
 
+* <code>console</code>: open a scala REPL
 * <code>test</code>: compile everything, and run all the tests.
 * <code>testQuick</code>: compile everything, and run just the tests that failed last time.
 * <code>testOnly at.logic.calculi.lk.LKT<Tab></code>: compile everything, and run only this single test (tab-completion works, at least after you have compiled the tests once).
