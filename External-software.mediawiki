@@ -96,6 +96,6 @@ leancop:
 gapt requires the yet unreleased 2.2 version of leancop with TPTP output (you can ask Stefan or Gabriel for a copy); this version requires in addition eclipse 5.10_147 to be installed.  In order for gapt to find leancop, you need to adapt the variables in leancop.sh to your local installation (PROLOG_PATH and PROVER_PATH), and then link it as <code>leancop</code> into your PATH:
 <pre>sudo ln -s $PWD/leancop.sh /usr/local/bin/leancop</pre>
 
-<li>
+</li>
 
 </ul>
