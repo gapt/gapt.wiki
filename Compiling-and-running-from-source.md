@@ -8,7 +8,7 @@ sbt console
 
 This will take a while the first time. Once it is finished, you are in the GAPT shell.  Take a look in the user's manual inside the `doc` directory, it contains example code that you can try out.
 
-=== MacOS X Specifics ===
+### MacOS X Specifics
 
 The built-in terminal application of MacOS X needs the following environment variable set
 
