@@ -1,5 +1,4 @@
-In order to compile gapt from source, you will need the following software: git, sbt and Java JDK (&gt;= 8). If you do not have these on your system yet, see [[External software]] for how to install them.
-
+In order to compile gapt from source, you will need the following software: git, sbt and Java JDK (&gt;= 8).
 ```
 git clone https://github.com/gapt/gapt.git
 cd gapt
