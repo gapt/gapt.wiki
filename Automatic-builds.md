@@ -1,4 +1,4 @@
-We are using [Jenkins](http://jenkins-ci.org/) on http://compile.logic.tuwien.ac.at for automatic builds.  We also run automated tests using Travis on all github commits and PRs.
+We are using [Jenkins](http://jenkins-ci.org/) on http://clogic92.dmg.tuwien.ac.at for automatic builds.  We also run automated tests using Travis on all github commits and PRs.
 
 Every new revision of the master branch is built and tested automatically (using `sbt test`).  In case the build (or a test, scalariform, or the user manual) fails, a message is sent to the mailing list.
 
