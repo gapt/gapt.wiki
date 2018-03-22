@@ -24,7 +24,7 @@ As an example, we show how to create the first-order atomic formula R(x, f(x)) i
 
 ```scala
 val constructedUsingFOL = FOLAtom("R", FOLVar("x"), FOLFunction("f", FOLVar("x")))
-// => constructedUsingFOL: at.logic.gapt.expr.FOLFormula = R(x,f(x))
+// => constructedUsingFOL: gapt.expr.FOLFormula = R(x,f(x))
 ```
 
 And then as a lambda term by hand:
@@ -32,7 +32,7 @@ And then as a lambda term by hand:
 ```scala
 val constructedAsLambdaTerm = App(App(Const("R", Ti->(Ti->To)), Var("x", Ti)),
                                   App(Const("f", Ti->Ti), Var("x", Ti)))
-// => constructedAsLambdaTerm: at.logic.gapt.expr.App = R(x,f(x))
+// => constructedAsLambdaTerm: gapt.expr.App = R(x,f(x))
 ```
 
 Both formulas are equal and have the FOLFormula trait:
