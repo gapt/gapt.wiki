@@ -11,6 +11,7 @@ gapt is built using SBT. Run <code>sbt</code> in the root directory of the gapt 
 * <code>assembly</code>: produce a jar with all dependencies included.
 * <code>unidoc</code>: generate the scaladoc API documentation.
 * <code>evalUserManual</code>: evaluate gapt commands in user manual, update tex-file.
+* <code>releaseDist</code>: generate a release tarball
 
 = GIT =
 
