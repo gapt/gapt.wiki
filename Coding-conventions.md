@@ -1,7 +1,7 @@
 ## Conventions for files and directories
 
 The files and directories containing the scala code should be named as follows:
-* Package names should be lowercase strings, e.g. `at.logic.gapt.proofs.lk`
+* Package names should be lowercase strings, e.g. `gapt.proofs.lk`
 * The directory structure should correspond to the nesting of packages.
 
 ## Code formatting and naming conventions
