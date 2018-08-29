@@ -4,7 +4,11 @@ The files and directories containing the scala code should be named as follows:
 * Package names should be lowercase strings, e.g. `gapt.proofs.lk`
 * The directory structure should correspond to the nesting of packages.
 
-## Code formatting and naming conventions
+## Naming convention
+
+Classes, Objects, Trait, etc. should be named according to the [Scala naming convention](https://docs.scala-lang.org/style/naming-conventions.html).
+
+## Code formatting
 
 For automated code formatting we use [scalariform](https://github.com/daniel-trinh/scalariform) via the [sbt-scalariform](https://github.com/daniel-trinh/scalariform) plugin. To reformat the code run `sbt format`.  Please only commit correctly formatted code.
 
