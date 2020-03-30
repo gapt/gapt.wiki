@@ -4,6 +4,7 @@ This wiki covers the following topics:
 * [[Compiling and running from source]]
 * [[Development environment]]
 * [[Coding conventions]]
+* [[Branching model]]
 * [[Term and formula representation]]
 * [[Automatic builds]]
 
