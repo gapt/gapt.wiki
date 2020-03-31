@@ -1,5 +1,3 @@
-## Branching model
-
 The development of the GAPT software uses a Gitflow style workflow almost identical to the one described in the article [A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/). This page summarizes the workflow and describes variations of the branching model that are proper to GAPT. 
 
 The Gitflow workflow uses two _main branches_ `master` and `develop`, both of which have an infinite lifetime, and _supporting branches_ with a limited lifetime for features, releases, and hotfixes. Below we outline the purpose of the different types of branches.
