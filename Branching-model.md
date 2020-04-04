@@ -20,7 +20,7 @@ These branches are used to prepare a new release. Release branches follow the na
 
 #### Feature branches
 
-Feature branches are used for the development of major features. These branches branch off from `develop` and eventually merge back into `develop`. Names for these branches can be chosen (almost) freely but must not collide with the names `develop`, `master`, names reserved for release branches and hotfix branches. In order to keep the history clean we also tend not to merge develop into feature branches. Instead we rebase the feature branch on `develop`, whenever `develop` contains changes that are to be used in a feature branch. Once a feature is completed the corresponding branch is merged back into `develop` using a non-fast-forward merge. The use of non-fast-forward merges allows us to keep track of the feature in the history.
+Feature branches are used for the development of major features. These branches branch off from `develop` and eventually merge back into `develop`. Names for these branches can be chosen (almost) freely but must not collide with the names `develop`, `master`, names reserved for release branches and hotfix branches. In order to keep the history clean we also tend not to merge develop into feature branches that are not public yet. Instead we rebase the feature branch on `develop`, whenever `develop` contains changes that are to be used in a feature branch. Once a feature is completed the corresponding branch is merged back into `develop` using a non-fast-forward merge. The use of non-fast-forward merges allows us to keep track of the feature in the history.
 
 #### Hotfix branches
 
