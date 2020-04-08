@@ -8,7 +8,7 @@ The state of `master` on `origin` always reflects a production-ready state so th
 
 ### The `develop` branch
 
-The second of the two main branches is used for the development of the next release. The state of the `devlop` branch on `origin` thus represents the changes that will be part of the next release. The head of the development branch is used to build the nightly development builds. Minor changes such as refactoring, cleaning up, etc. can be made directly on `develop`. Major features, however, are developed in separate feature branches.
+The second of the two main branches is used for the development of the next release. The state of the `develop` branch on `origin` thus represents the changes that will be part of the next release. The head of the development branch is used to build the nightly development builds. Minor changes such as refactoring, cleaning up, etc. can be made directly on `develop`. Major features, however, are developed in separate feature branches.
 
 ### The supporting branches
 
