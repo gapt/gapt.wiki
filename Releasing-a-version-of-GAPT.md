@@ -1,4 +1,4 @@
-The following steps outline the procedure to release the version `<version>` of the GAPT software. For the sake of simplicity the steps describe how to create an official release. The procedure to create a patch release differs only slightly from these steps (see. section "**Creating a patch release**" for further information).
+The following steps outline the procedure to release the version `<version>` of the GAPT software. For the sake of simplicity the steps describe how to create an official release. The procedure to create a patch release differs only slightly from these steps (see section "**Creating a patch release**" for further information).
 
 For the sake of simplicity we assume that the remote `origin` refers to `git@github.com:gapt/gapt.git`.
 Moreover the working directory `.` is assumed to be the root of the GAPT repository.
