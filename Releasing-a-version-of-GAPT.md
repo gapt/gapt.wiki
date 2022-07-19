@@ -42,7 +42,7 @@ This state can be obtained by a fresh checkout or by the method described in the
 * Set the release date
   ```
   > sed -i "s/Version <version> (unreleased)/Version <version> (released on `date +%Y-%m-%d`)/" RELEASE-NOTES.md
-  > git commit -am "Set release date"
+  > git commit -am "set release date"
   ```
 * Test the release.
   ```
@@ -60,7 +60,7 @@ This state can be obtained by a fresh checkout or by the method described in the
 * Merge the release branch into master
   ```
   > git checkout master
-  > git merge --no-ff -m "Release <version>" release-<version>
+  > git merge --no-ff -m "release <version>" release-<version>
   > git tag -a -m 'gapt <version>' v<version>
   ```
 * Publish the release
