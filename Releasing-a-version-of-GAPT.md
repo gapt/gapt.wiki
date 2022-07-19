@@ -12,7 +12,7 @@ This state can be obtained by a fresh checkout or by the method described in the
   When `origin/develop` contains all the commits that are to be part of the next release, we can branch off the new release branch.
   ```
   > git checkout develop
-  > git branch -b release-<version>
+  > git checkout -b release-<version>
   ```
    Bump the version numbers to `<version>`.
    ```
