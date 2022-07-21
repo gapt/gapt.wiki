@@ -66,7 +66,7 @@ This state can be obtained by a fresh checkout or by the method described in the
   ```
 * Publish the release
 
-  This step requires the file `~/.bintray/.credentials` file to contain:
+  This step requires the file `~/.bintray/.credentials` to contain:
   ```
   realm = Bintray API Realm
   host = api.bintray.com
