@@ -66,12 +66,14 @@ This state can be obtained by a fresh checkout or by the method described in the
   ```
 * Publish the release
 
-  This step requires the file `~/.bintray/.credentials` to contain:
+  This step requires the file `~/.sbt/1.0/sonatype.sbt` to contain:
   ```
-  realm = Bintray API Realm
-  host = api.bintray.com
-  user = <BINTRAY_USER_NAME>
-  password = <BINTRAY_API_TOKEN>
+  credentials += Credentials(
+    "Sonatype Nexus Repository Manager",
+    "oss.sonatype.org",
+    "<sonatype username>",
+    "<sonatype password>"
+  )
   ```
   Now run the following command to publish GAPT to the Maven repository. 
   ```
