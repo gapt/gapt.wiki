@@ -28,6 +28,7 @@ This state can be obtained by a fresh checkout or by the method described in the
   ```
   > git checkout develop
   > ./bump-version.sh snapshot <next-version>
+  > git commit -am "bump version number to <next-version>-SNAPSHOT"
   ```
   where `<next-version>` is the next planned version.
   Unless the release is to be finished immediately, the changes can now be published so that other developers may see the current state of the release.
