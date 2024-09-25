@@ -43,7 +43,7 @@ This state can be obtained by a fresh checkout or by the method described in the
   > git checkout release-<version>
   ```
 
-* Update the release notes
+* Update the release notes and commit the changes
 
 * Set the release date
   ```
