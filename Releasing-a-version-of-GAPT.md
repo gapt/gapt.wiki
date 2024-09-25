@@ -16,7 +16,7 @@ This state can be obtained by a fresh checkout or by the method described in the
   ```
    Bump the version numbers to `<version>`.
    ```
-   > ./bump-version.sh --release <version>
+   > ./bump-version.sh release <version>
    ```
    The script is very sensitive to changes in the files that contain version numbers, so make sure the version numbers are set correctly.
    ```
