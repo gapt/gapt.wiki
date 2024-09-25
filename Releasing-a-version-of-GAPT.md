@@ -38,6 +38,11 @@ This state can be obtained by a fresh checkout or by the method described in the
 
 ## Finishing the release
 
+* Make sure to checkout the release branch
+  ```
+  > git checkout release-<version>
+  ```
+
 * Update the release notes
 
 * Set the release date
