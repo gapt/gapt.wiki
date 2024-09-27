@@ -98,9 +98,10 @@ This state can be obtained by a fresh checkout or by the method described in the
   > git push origin master develop
   > git push --tags
   ```
+* Make a release on github
 * Upload to website
 * Update the website
-* Announce to mailing list.
+* Announce to mailing list
 
 ## Creating a patch release
 
