@@ -100,7 +100,12 @@ This state can be obtained by a fresh checkout or by the method described in the
   ```
 * Make a release on github
 * Upload to website
+  * upload the binary
+  * upload the user manual
+  * upload the api documentation
 * Update the website
+  * Update links to binaries
+  * Update release archive
 * Announce to mailing list
 
 ## Creating a patch release
