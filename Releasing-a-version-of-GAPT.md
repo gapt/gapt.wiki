@@ -52,9 +52,9 @@ This state can be obtained by a fresh checkout or by the method described in the
   ```
 * Test the release.
   ```
-  > sbt evalUserManual test
+  > sbt format evalUserManual test
   ```
-  At this point no test should fail anymore and the user manual should not change.
+  At this point all files should be formatted, no test should fail anymore and the user manual should not change.
   Now package GAPT and check that `gapt.sh` in the resulting tarball works 
   ```
   > sbt releaseDist
