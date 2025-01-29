@@ -106,6 +106,7 @@ This state can be obtained by a fresh checkout or by the method described in the
 * Update the website
   * Update links to binaries
   * Update release archive
+  * Update last change dates in main page and release archive
 * Announce to mailing list
 
 ## Creating a patch release
