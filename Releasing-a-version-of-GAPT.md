@@ -82,9 +82,8 @@ This state can be obtained by a fresh checkout or by the method described in the
   ```
   Now run the following command to publish GAPT to the Maven repository. 
   ```
-  > sbt sonatypeBundlePrepare sonatypeBundleUpload
+  > sbt sonatypeBundleRelease
   ```
-  After that, go to the [Nexus repository manager](https://oss.sonatype.org) to close and release the staging repository.
 
 * Merge into develop
 
