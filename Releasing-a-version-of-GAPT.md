@@ -84,6 +84,9 @@ This state can be obtained by a fresh checkout or by the method described in the
   ```
   > sbt publishSigned sonatypeCentralRelease
   ```
+  This step can take a long time and might time out. In that case check 
+  [https://central.sonatype.com/publishing/deployments](https://central.sonatype.com/publishing/deployments) whether validation/publishing is in progress or failed.
+  If you encounter the error `Error creating bundle zip directory. <your-local-path-to-gapt-directory>/gapt/target/sonatype-staging/0.1.0-SNAPSHOT-bundle` this can likely be fixed by deleting the directory `<your-local-path-to-gapt-directory>/gapt/target/sonatype-staging/0.1.0-SNAPSHOT-bundle` (seems to be a bug in sbt-sonatype)
 
 * Merge into develop
 
