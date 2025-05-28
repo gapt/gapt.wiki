@@ -101,7 +101,6 @@ This state can be obtained by a fresh checkout or by the method described in the
 * Upload to website
   * upload the binary
   * upload the user manual
-  * upload the api documentation
 * Update the website
   * Update links to binaries
   * Update release archive
