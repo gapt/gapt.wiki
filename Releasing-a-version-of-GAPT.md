@@ -74,15 +74,15 @@ This state can be obtained by a fresh checkout or by the method described in the
   This step requires the file `~/.sbt/1.0/sonatype.sbt` to contain:
   ```
   credentials += Credentials(
-    "Sonatype Nexus Repository Manager",
-    "oss.sonatype.org",
-    "<sonatype username>",
-    "<sonatype password>"
+    "Central Repository",
+    "central.sonatype.com",
+    "<central user token username>",
+    "<central user token password>"
   )
   ```
   Now run the following command to publish GAPT to the Maven repository. 
   ```
-  > sbt sonatypeBundleRelease
+  > sbt publishSigned sonatypeCentralRelease
   ```
 
 * Merge into develop
