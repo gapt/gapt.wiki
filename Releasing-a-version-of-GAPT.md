@@ -80,6 +80,7 @@ This state can be obtained by a fresh checkout or by the method described in the
     "<central user token password>"
   )
   ```
+  Make sure you're in the repository root directory.
   Now run the following command to publish GAPT to the Maven repository. 
   ```
   > sbt publishSigned sonatypeCentralRelease
