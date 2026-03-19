@@ -101,7 +101,7 @@ This state can be obtained by a fresh checkout or by the method described in the
   > git push origin master develop
   > git push --tags
   ```
-* Make a release on github
+* [Make a release on github](https://github.com/gapt/gapt/releases/new)
 * Upload to website
   * upload the binary
 * Update the website
