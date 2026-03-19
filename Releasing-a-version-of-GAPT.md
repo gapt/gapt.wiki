@@ -108,7 +108,7 @@ This state can be obtained by a fresh checkout or by the method described in the
   * Update links to binaries
   * Update release archive
   * Update last change dates in main page and release archive
-* Announce to mailing list
+* Announce to [mailing list](https://groups.google.com/g/gapt-group)
 
 ## Creating a patch release
 
