@@ -105,7 +105,8 @@ This state can be obtained by a fresh checkout or by the method described in the
 * Upload to website
   * upload the binary
 * Update the [website](https://github.com/gapt/website)
-  * Update links to binaries
+  * Update link to binary in main page
+  * Update release date
   * Update release archive
   * Update last change dates in main page and release archive
 * Announce to [mailing list](https://groups.google.com/g/gapt-group)
